@@ -1,0 +1,24 @@
+{
+  "source_circle_center": [
+    627,
+    788
+  ],
+  "turret_ring_center_on_source": [
+    626.9999955905716,
+    838.5768887727495
+  ],
+  "shift_down_source_pixels": 50.5768887727495,
+  "perimeter_unchanged": true,
+  "meshes": [
+    {
+      "file": "GGA0407_lod0.scm",
+      "before_sha256": "ee11e6c68af3bf4a6288b6b4c5d34675cc1d11f8c067abccbfb074ddb4137088",
+      "removed_old_body_faces": 648
+    },
+    {
+      "file": "GGA0407_lod1.scm",
+      "before_sha256": "9f4d84845d447fcd3f694993fcabb7e88d8cf0f547c1bfad2484b2ce0f14c421",
+      "removed_old_body_faces": 116
+    }
+  ]
+}

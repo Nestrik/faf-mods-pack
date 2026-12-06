@@ -1,0 +1,22 @@
+{
+  "normal_format": "DXT5nm: X in alpha, Y in green",
+  "height": "negative = recessed",
+  "old_materials_left_half": "flat, unchanged appearance",
+  "mips": 13,
+  "meshes": [
+    {
+      "file": "GGA0407_lod0.scm",
+      "before_sha256": "f958e40ec74afcab22fe4d69c3ff5b376986105d797529e45e7f0edc530eaefd",
+      "after_sha256": "4233caa6deada60f38c268269898f5723868010f572a9e72afae663496401ec0",
+      "updated_faces": 550,
+      "geometry_UV_rig_unchanged": true
+    },
+    {
+      "file": "GGA0407_lod1.scm",
+      "before_sha256": "14a257ef36f229424eaa5fe5ed2d5b9dbae9f46ced1c12c9c9b2396da624fd3f",
+      "after_sha256": "a918a22c94d3e6ef33c8b7025499ad8ef8cdffab5f2bd3e7cd6fd3ce9838e446",
+      "updated_faces": 128,
+      "geometry_UV_rig_unchanged": true
+    }
+  ]
+}

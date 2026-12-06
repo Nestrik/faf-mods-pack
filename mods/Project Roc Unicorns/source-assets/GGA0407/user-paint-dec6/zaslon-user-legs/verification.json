@@ -1,0 +1,32 @@
+{
+  "white_team_independent": true,
+  "knee_holes": "open, only inner wall emissive",
+  "meshes": [
+    {
+      "file": "GGA0407_lod0.scm",
+      "before_sha256": "4233caa6deada60f38c268269898f5723868010f572a9e72afae663496401ec0",
+      "after_sha256": "ee11e6c68af3bf4a6288b6b4c5d34675cc1d11f8c067abccbfb074ddb4137088",
+      "painted_faces": {
+        "8": 272,
+        "4": 304,
+        "6": 192,
+        "7": 640
+      },
+      "white_inner_ring_faces": 320,
+      "geometry_rig_body_weapon_unchanged": true
+    },
+    {
+      "file": "GGA0407_lod1.scm",
+      "before_sha256": "a918a22c94d3e6ef33c8b7025499ad8ef8cdffab5f2bd3e7cd6fd3ce9838e446",
+      "after_sha256": "9f4d84845d447fcd3f694993fcabb7e88d8cf0f547c1bfad2484b2ce0f14c421",
+      "painted_faces": {
+        "8": 18,
+        "4": 56,
+        "6": 36,
+        "7": 136
+      },
+      "white_inner_ring_faces": 67,
+      "geometry_rig_body_weapon_unchanged": true
+    }
+  ]
+}

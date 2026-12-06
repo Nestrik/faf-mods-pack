@@ -1,0 +1,22 @@
+BeamBlueprint{
+    Blendmode = 1,
+    EndColor = {
+        w = 0.0,
+        x = 1,
+        y = 1,
+        z = 1,
+    },
+    Length = 8,
+    Lifetime = 2,
+    RepeatRate = 0.15,
+    StartColor = {
+        w = 0.0,
+        x = 1,
+        y = 1,
+        z = 1,
+    },
+    TextureName = "/textures/particles/ser_plasma04.dds",
+    Thickness = 0.20,
+    UShift = 0.0,
+    VShift = -0.15,
+}

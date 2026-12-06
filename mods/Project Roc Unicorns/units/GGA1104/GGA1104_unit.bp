@@ -6,7 +6,7 @@ UnitBlueprint {
         Destroyed = Sound { Bank = 'XSL_Destroy', Cue = 'XSB_Destroy_Huge', LodCutoff = 'UnitMove_LodCutoff' },
         DoneBeingBuilt = Sound { Bank = 'XSB', Cue = 'XSB1104_Activate', LodCutoff = 'UnitMove_LodCutoff' },
         Killed = Sound { Bank = 'XSL_Destroy', Cue = 'XSB_Destroy_Lrg_PreDestroy', LodCutoff = 'UnitMove_LodCutoff' },
-        UISelection = Sound { Bank = 'SeraphimSelect', Cue = 'Seraphim_Select_Resource', LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection = Sound { Bank = 'PRU_LocalSeraphimSelect', Cue = 'Select_GGA1104', LodCutoff = 'UnitMove_LodCutoff' },
     },
     BuildIconSortPriority = 50,
     Categories = {
@@ -62,7 +62,7 @@ UnitBlueprint {
                 },
             },
         },
-        UniformScale = 0.05,
+        UniformScale = 0.0625,
     },
     Economy = {
         BuildRate = 10,
@@ -80,7 +80,7 @@ UnitBlueprint {
         Icon = 'land',
         SelectionPriority = 5,
         ToggleCaps = { RULEUTC_ProductionToggle = true },
-        UnitName = '<LOC gga1104_name>T1 Mass Fabricator',
+        UnitName = 'Nyalia',
         UpgradesTo = 'gga1204',
     },
     LifeBarHeight = 0.075,

@@ -24,8 +24,8 @@ UnitBlueprint {
             LodCutoff = 'UnitMove_LodCutoff',
         },
         UISelection = Sound {
-            Bank = 'SeraphimSelect',
-            Cue = 'Seraphim_Select_Tank',
+            Bank = 'PRU_LocalSeraphimSelect',
+            Cue = 'Select_GGA0101',
             LodCutoff = 'UnitMove_LodCutoff',
         },
     },

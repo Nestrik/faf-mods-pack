@@ -235,3 +235,7 @@ instructions: [approved hover model](source-assets/GGA0401/approved-hover/README
 `GGA2302` **Sha'Veyr** is a separate T3 twin-comet defense with range 80.
 It is buildable by Seraphim T3 engineers and commanders; its projectile,
 effects, model and wreck are included. [Details](docs/ShaVeyr-GGA2302.md).
+
+## December 2026 development update
+
+See [accumulated changes and validation](docs/seraphim-update-2026-12-06.md). Includes Pri-Tok and Za-Slon, current RaZlom/GroKhot effects, AI-Uveso support and user-authored Za-Slon materials.
