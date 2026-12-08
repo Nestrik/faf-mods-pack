@@ -74,7 +74,7 @@ UnitBlueprint {
 
         BackUpDistance=0, DragCoefficient=0.2,
 
-        SkirtSizeX=8, SkirtSizeZ=8, MeshExtentsX=10.8, MeshExtentsY=6.9, MeshExtentsZ=10,
+        SkirtSizeX=8, SkirtSizeZ=8, SkirtOffsetX=0, SkirtOffsetZ=0.5123, MeshExtentsX=10.8, MeshExtentsY=6.9, MeshExtentsZ=10,
 
     },
 
@@ -168,7 +168,7 @@ UnitBlueprint {
 
             RangeCategory='UWRC_AntiAir', WeaponCategory='Anti Air',
 
-            TargetPriorities={'AIR'}, TargetRestrictOnlyAllow='AIR', TargetRestrictDisallow='UNTARGETABLE', TrackingRadius=1.1,
+            TargetPriorities={'AIR'}, TargetRestrictOnlyAllow='AIR', TargetRestrictDisallow='UNTARGETABLE', TrackingRadius=1.0, TargetCheckInterval=0.2,
 
             TurretBoneYaw='AuxLeftYaw', TurretBonePitch='AuxLeftPitch', TurretBoneMuzzle='AuxLeftMuzzle',
 
@@ -212,7 +212,7 @@ UnitBlueprint {
 
             RangeCategory='UWRC_AntiAir', WeaponCategory='Anti Air',
 
-            TargetPriorities={'AIR'}, TargetRestrictOnlyAllow='AIR', TargetRestrictDisallow='UNTARGETABLE', TrackingRadius=1.1,
+            TargetPriorities={'AIR'}, TargetRestrictOnlyAllow='AIR', TargetRestrictDisallow='UNTARGETABLE', TrackingRadius=1.0, TargetCheckInterval=0.2,
 
             TurretBoneYaw='AuxRightYaw', TurretBonePitch='AuxRightPitch', TurretBoneMuzzle='AuxRightMuzzle',
 

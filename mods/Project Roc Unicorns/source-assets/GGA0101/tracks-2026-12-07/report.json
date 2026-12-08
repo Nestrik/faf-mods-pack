@@ -1,0 +1,18 @@
+[
+  {
+    "lod": 0,
+    "triangles": 996,
+    "mapped": {
+      "belt": 96,
+      "wheels": 156
+    }
+  },
+  {
+    "lod": 1,
+    "triangles": 100,
+    "mapped": {
+      "belt": 8,
+      "wheels": 0
+    }
+  }
+]

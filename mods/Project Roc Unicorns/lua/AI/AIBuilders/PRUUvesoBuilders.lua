@@ -69,3 +69,14 @@ BuilderGroup {
             AssistUntilFinished=true}},
     },
 }
+
+
+BuilderGroup {
+    BuilderGroupName='PRU Deployed AA', BuildersType='PlatoonFormBuilder',
+    Builder {
+        BuilderName='PRU ZaSlon Base Cover', PlatoonTemplate='PRU ZaSlon Position',
+        Priority=1000, InstanceCount=8, BuilderType='Any',
+        BuilderConditions={{count,'PoolGreaterAtLocation',{'LocationType',0,categories.gga0407}}},
+        BuilderData={LocationType='LocationType'},
+    },
+}

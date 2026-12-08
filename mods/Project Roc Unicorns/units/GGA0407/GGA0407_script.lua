@@ -1,6 +1,7 @@
 local Gait = import('/mods/Project Roc Unicorns/units/GGA0407/locomotion.lua')
 local Base = import('/lua/seraphimunits.lua').SLandUnit
 local Commands = import('/lua/sim/commands/shared.lua').UnitQueueDataToCommand
+local WeaponBase = import('/lua/sim/Weapon.lua').Weapon
 local Cannon = import('/lua/sim/weapons/DefaultProjectileWeapon.lua').DefaultProjectileWeapon
 
 GGA0407 = ClassUnit(Base) {
@@ -20,6 +21,7 @@ GGA0407 = ClassUnit(Base) {
             self:ForkThread(function(unit)
                 while not unit.Dead and not unit:BeenDestroyed() do
                     weapon:CheckMovementOrder()
+                    weapon:CheckUnreachableTarget()
                     WaitTicks(2)
                 end
             end)
@@ -44,6 +46,9 @@ GGA0407 = ClassUnit(Base) {
                 local info = order and Commands[order.commandType]
                 local kind = info and info.Type
                 if not kind or kind == 'Stop' then return false end
+                -- Guard remains queued while stationary beside its target.
+                -- Native motion events will pack us when that target moves.
+                if kind == 'Guard' then return self.Moving or false end
                 if kind == 'Attack' or kind == 'FormAttack' then
                     local target = order.target
                     local pos = target and not target.Dead and not target:BeenDestroyed() and target:GetPosition()
@@ -56,6 +61,14 @@ GGA0407 = ClassUnit(Base) {
                 return kind == 'Move' or kind == 'FormMove' or kind == 'Patrol'
                     or kind == 'FormPatrol' or kind == 'Guard' or kind == 'AggressiveMove'
                     or kind == 'FormAggressiveMove' or kind == 'AssistMove'
+            end,
+            PackAndMove = function(self)
+                if self.WeaponPackState ~= 'Packed' and self.WeaponPackState ~= 'Packing'
+                    and not self.PackStarting then
+                    self.MoveRequested = true
+                    self.PackStarting = true
+                    ChangeState(self, self.WeaponPackingState)
+                end
             end,
             CheckMovementOrder = function(self)
                 local requested = self:HasMovementOrder()
@@ -71,6 +84,26 @@ GGA0407 = ClassUnit(Base) {
                         self.MoveRequested = false
                         ChangeState(self, self.IdleState)
                     end
+                end
+            end,
+
+            -- Recheck only while waiting for an aimed shot. Never interrupt a
+            -- salvo, charging or reload: that would bypass the firing cycle.
+            CheckUnreachableTarget = function(self)
+                if self.StateName ~= 'RackSalvoFireReadyState' or not self.Deployed
+                    or self.WeaponPackState ~= 'Unpacked' or self.MoveRequested then return end
+                if not self:GetCurrentTarget() then return end
+                local pos = self:GetCurrentTargetPos()
+                if not pos then return end
+                local own = self.unit:GetPosition()
+                local dx, dz = pos[1] - own[1], pos[3] - own[3]
+                local distanceSquared = dx * dx + dz * dz
+                local bp = self.Blueprint
+                -- Supreme Commander Lua uses ^ for bitwise XOR, not powers.
+                local minRadius = bp.MinRadius or 0
+                if distanceSquared < minRadius * minRadius
+                    or distanceSquared > bp.MaxRadius * bp.MaxRadius then
+                    self:ResetTarget()
                 end
             end,
 
@@ -95,7 +128,19 @@ GGA0407 = ClassUnit(Base) {
                 end,
                 OnGotTarget = function(self)
                     if not self.Moving and not self.MoveRequested and not self:HasMovementOrder() and self.unit.Gait then
-                        Cannon.IdleState.OnGotTarget(self)
+                        if self.Deployed and self.WeaponPackState == 'Unpacked' then
+                            -- Already emplaced: retain the active aim controller
+                            -- instead of entering the unpack state on every target.
+                            WeaponBase.OnGotTarget(self)
+                            self.unit:OnGotTarget(self)
+                            if (self.Blueprint.RackSalvoChargeTime or 0) > 0 then
+                                ChangeState(self, self.RackSalvoChargeState)
+                            else
+                                ChangeState(self, self.RackSalvoFireReadyState)
+                            end
+                        else
+                            Cannon.IdleState.OnGotTarget(self)
+                        end
                     end
                 end,
                 OnFire = function(self)
@@ -121,10 +166,36 @@ GGA0407 = ClassUnit(Base) {
                     self.Deployed = true
                 end
                 Cannon.PlayFxWeaponUnpackSequence(self)
+                -- AI.NeedUnpack makes Immobile part of the engine fire gate.
+                -- Remain planted while deployed. CheckMovementOrder observes
+                -- queued orders before motion and packs/unlocks the unit.
+                self.unit:SetImmobile(true)
             end,
 
+            WeaponUnpackingState = State(Cannon.WeaponUnpackingState) {
+                Main = function(self)
+                    self.unit:SetBusy(true)
+                    if self.Blueprint.WeaponUnpackLocksMotion then
+                        self.unit:SetImmobile(true)
+                    end
+                    self:PlayFxWeaponUnpackSequence()
+                    if not self:GetCurrentTarget() then
+                        ChangeState(self, self.IdleState)
+                    elseif (self.Blueprint.RackSalvoChargeTime or 0) > 0 then
+                        ChangeState(self, self.RackSalvoChargeState)
+                    else
+                        ChangeState(self, self.RackSalvoFireReadyState)
+                    end
+                end,
+            },
+
             WeaponPackingState = State(Cannon.WeaponPackingState) {
-                WeaponWantEnabled = false,
+                -- Losing a target does not disable a stationary deployed gun.
+                WeaponWantEnabled = true,
+                -- Target loss also enters this state. Keep aim alive until Main
+                -- actually accepts a movement request; PlayFxWeaponPackSequence
+                -- disables it and updates the native state cache before folding.
+                WeaponAimWantEnabled = true,
                 Main = function(self)
                     -- Losing an aircraft does not collapse an emplaced AA gun.
                     if not self.MoveRequested or self.WeaponPackState == 'Packed' then
@@ -132,6 +203,11 @@ GGA0407 = ClassUnit(Base) {
                         ChangeState(self, self.IdleState)
                         return
                     end
+                    -- Only a real movement/packing transition disables fire.
+                    -- Keep the native enable-state cache consistent with it.
+                    self.WeaponIsEnabled = false
+                    self:SetWeaponEnabled(false)
+                    self.WeaponCanFire = false
                     self.unit:SetBusy(true)
                     self.unit:SetImmobile(true)
                     self:PlayFxWeaponPackSequence()
@@ -150,6 +226,7 @@ GGA0407 = ClassUnit(Base) {
                 self.Deployed = false
                 -- Use the native controller lifecycle, without zero-width firing
                 -- arcs or a controller kept alive against its weapon state.
+                self.WeaponAimIsEnabled = false
                 self:AimManipulatorSetEnabled(false)
                 self.unit.LowerJoint:SetSpeed(22)
                 self.unit.DeployJoint:SetSpeed(22)

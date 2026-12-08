@@ -5,6 +5,7 @@ Projects = {
     { id='gga2301', tier=3, cap=2, priority=152, income=5 },
     { id='gga2302', tier=3, cap=2, priority=152, income=5 },
     { id='gga2404', tier=3, cap=1, priority=151, income=8 },
+    { id='gga0407', tier=3, cap=2, priority=151, income=9 },
     { id='gga0406', tier=3, cap=1, priority=151, income=9 },
     { id='gga1401', tier=3, cap=1, priority=151, income=12 },
     { id='gga0405', tier=3, cap=1, priority=150, income=18 },
@@ -40,6 +41,6 @@ end
 BaseTemplates = { [4]={positions} }
 
 function Allowed(brain, id)
-    return brain.Uveso and brain:GetFactionIndex() == 4
+    return brain.PRUBuilderSupport and brain:GetFactionIndex() == 4
         and not import('/lua/game.lua').IsRestricted(id, brain:GetArmyIndex())
 end

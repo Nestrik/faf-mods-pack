@@ -1,0 +1,14 @@
+[
+  {
+    "lod": 0,
+    "pod_vertices": 2016,
+    "triangles": 2110,
+    "before_sha256": "2c4e91772e07f8597deb461ca0e341404f38f39f63faf94e14058eac49139b1a"
+  },
+  {
+    "lod": 1,
+    "pod_vertices": 1008,
+    "triangles": 712,
+    "before_sha256": "df5308e44c99d948fb93a6729cb96514556092c2e935bd20e136b853752ce2d4"
+  }
+]

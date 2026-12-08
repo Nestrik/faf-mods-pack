@@ -1,0 +1,30 @@
+{
+  "metal": [
+    57.0,
+    60.0,
+    66.0
+  ],
+  "specular": [
+    165.0,
+    142.0
+  ],
+  "meshes": [
+    {
+      "lod": 0,
+      "triangles": 2110,
+      "retained_chassis_rocket_triangles": 838,
+      "tube_triangles": 1272,
+      "bone_data_unchanged": true
+    },
+    {
+      "lod": 1,
+      "triangles": 712,
+      "retained_chassis_rocket_triangles": 76,
+      "tube_triangles": 636,
+      "bone_data_unchanged": true
+    }
+  ],
+  "muzzle_local_z": 9,
+  "tube_mouth_z": 9.05,
+  "bore_radius": 0.68
+}

@@ -22,3 +22,9 @@ PlatoonTemplate {
     Name='PRU PriTok Assist', Plan='ManagerEngineerAssistAI',
     GlobalSquads={{categories.gga0406,1,1,'support','None'}},
 }
+
+
+PlatoonTemplate {
+    Name='PRU ZaSlon Position', Plan='PRUDeployedAA',
+    GlobalSquads={{categories.gga0407,1,1,'Attack','None'}},
+}

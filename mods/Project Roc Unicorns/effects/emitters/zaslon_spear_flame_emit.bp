@@ -1,0 +1,8 @@
+-- Native 2D beam, directly attached to the projectile.
+BeamBlueprint {
+ TextureName='/mods/Project Roc Unicorns/textures/particles/zaslon_spear_flame.dds',
+ Length=9,Thickness=2.4,Lifetime=3,LODCutoff=1000,
+ RepeatRate=0.1,UShift=0,VShift=0,
+ StartColor={w=0,x=0.8,y=0.8,z=0.8},
+ EndColor={w=0,x=0.8,y=0.8,z=0.8},
+}
