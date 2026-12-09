@@ -46,3 +46,4 @@ UnitBlueprint {
     }},
     Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', HealthMult = 0.9, MassMult = 0.9, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true } },
 }
+

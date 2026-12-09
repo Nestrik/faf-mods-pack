@@ -12,3 +12,4 @@ ProjectileBlueprint {
     General = { Category = 'Artillery', Faction = 'UEF', Weapon = 'Rocket' },
     Physics = { DestroyOnWater = true, LeadTarget = false, TurnRate = 360, UseGravity = true, VelocityAlign = true },
 }
+
