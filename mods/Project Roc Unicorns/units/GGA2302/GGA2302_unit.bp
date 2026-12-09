@@ -3,7 +3,7 @@ UnitBlueprint {
     Audio = {
         Destroyed = Sound { Bank = 'XSL_Destroy', Cue = 'XSB_Destroy_Huge', LodCutoff = 'UnitMove_LodCutoff' },
         DoneBeingBuilt = Sound { Bank = 'XSB', Cue = 'XSB2301_Activate', LodCutoff = 'UnitMove_LodCutoff' },
-        UISelection = Sound { Bank = 'SeraphimSelect', Cue = 'Seraphim_Select_gun', LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection = Sound { Bank = 'PRU_LocalSeraphimSelect', Cue = 'Select_GGA2302', LodCutoff = 'UnitMove_LodCutoff' },
     },
     BuildIconSortPriority = 121,
     Categories = {
@@ -132,14 +132,14 @@ UnitBlueprint {
     Weapon = {
         {
             AboveWaterTargetsOnly = true,
-            Audio = { Fire = Sound { Bank = 'PRU_LocalGrohot', Cue = 'ShaVeyr_Blaster', LodCutoff = 'Weapon_LodCutoff' } },
+            Audio = { Fire = Sound { Bank = 'PRU_GrohotHeavyMix', Cue = 'ShaVeyr_Blaster', LodCutoff = 'Weapon_LodCutoff' } },
             BallisticArc = 'RULEUBA_None',
             CollideFriendly = true,
             Damage = 650,
             DamageFriendly = false,
             MuzzleVelocity = 34.5,
             ProjectileId = '/mods/Project Roc Unicorns/projectiles/GGP2302/GGP2302_proj.bp',
-            DamageRadius = 4,
+            DamageRadius = 2,
             DamageType = 'Normal',
             DisplayName = 'Triple Comet Cannon',
             FireTargetLayerCapsTable = {
@@ -147,12 +147,13 @@ UnitBlueprint {
                 Water = 'Land|Water',
             },
             FiringRandomness = 0,
-            GroundSpreadRadius = 3, -- surface-space radius; replaces the old angular spread
+            GroundSpreadRadius = 3.75, -- surface-space radius; replaces the old angular spread
             FiringTolerance = 2,
             Label = 'MainGun',
             RenderFireClock = false,
             LeadTarget = true,
-            MaxRadius = 80,
+            MinRadius = 15,
+            MaxRadius = 75,
             MuzzleChargeDelay = 0,
             MuzzleSalvoDelay = 0,
             MuzzleSalvoSize = 3,

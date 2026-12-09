@@ -151,7 +151,7 @@ function Update(unit,dt)
   local signature=order and (tostring(order.commandType)..':'..tostring(order.x)..':'..tostring(order.z)) or 'empty'
   if signature~=g.auditOrder then
    local goal=order and order.x and order.z and {order.x,order.z} or g.auditGoal
-   local distance=goal and math.sqrt((origin[1]-goal[1])^2+(origin[3]-goal[2])^2) or -1
+   local distance=goal and math.sqrt((origin[1]-goal[1])*(origin[1]-goal[1])+(origin[3]-goal[2])*(origin[3]-goal[2])) or -1
    LOG(string.format('[RaZlom navigation v2] id=%s order=%s previous=%s x=%.2f z=%.2f distance=%.2f speed=%.3f turn=%.3f',
        tostring(unit:GetEntityId()),signature,tostring(g.auditOrder),origin[1],origin[3],distance,length(velocity),angular))
    g.auditOrder=signature;g.auditGoal=order and goal or nil
@@ -164,7 +164,7 @@ function Update(unit,dt)
    leg.elapsed=leg.elapsed+dt
    local t=clamp(leg.elapsed/leg.duration,0,1);local s=smooth(t)
    leg.foot=add(mul(leg.start,1-s),mul(leg.finish,s))
-   leg.foot[2]=leg.foot[2]+(leg.stepLift or .55)*math.sin(math.pi*t)^2
+   leg.foot[2]=leg.foot[2]+(leg.stepLift or .55)*(math.sin(math.pi*t)*math.sin(math.pi*t))
    leg.orientation=qblend(leg.startQ,leg.finishQ,s)
    if t>=1 then leg.foot=leg.finish;leg.orientation=leg.finishQ;leg.swing=false;leg.landed=true else active=true end
   end
@@ -193,7 +193,7 @@ function Update(unit,dt)
  -- Transfer a little weight towards the support triangle, settling as feet land.
  local supportX=0;local lift=0;local support=0
  for _,leg in ipairs(g.legs) do
-  if leg.swing then lift=lift+math.sin(math.pi*clamp(leg.elapsed/leg.duration,0,1))^2
+  if leg.swing then lift=lift+(math.sin(math.pi*clamp(leg.elapsed/leg.duration,0,1))*math.sin(math.pi*clamp(leg.elapsed/leg.duration,0,1)))
   else supportX=supportX+leg.ideal[1];support=support+1 end
  end
  g.body:SetGoal(clamp(supportX/math.max(1,support)*.035,-.06,.06),-.045*lift/3,0)

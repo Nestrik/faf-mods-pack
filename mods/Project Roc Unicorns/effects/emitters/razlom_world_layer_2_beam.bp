@@ -1,0 +1,7 @@
+BeamBlueprint {
+ Blendmode=0, Length=2000, Lifetime=100, LODCutoff=10000,
+ CreateIfVisible=false, EmitIfVisible=false, CatchupEmit=true,
+ TextureName='/mods/Project Roc Unicorns/textures/particles/razlom_world_layer_2.dds',
+ Thickness=0.325, RepeatRate=0.81, UShift=0, VShift=0,
+ StartColor={x=1,y=1,z=1,w=1}, EndColor={x=1,y=1,z=1,w=1},
+}

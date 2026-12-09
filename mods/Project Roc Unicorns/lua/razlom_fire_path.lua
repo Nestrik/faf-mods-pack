@@ -60,6 +60,18 @@ local function ClearToPoint(weapon, muzzle, target, intendedTarget)
     return true
 end
 
+-- Range is measured from the unit centre, as is its displayed range circle.
+-- The floating muzzle is offset and must only be used for line-of-fire tests.
+function IsInRange(weapon, position)
+    if not position then return false end
+    local origin = weapon.unit:GetPosition()
+    local dx, dz = position[1] - origin[1], position[3] - origin[3]
+    local distanceSquared = dx * dx + dz * dz
+    local maximum = weapon.Blueprint.MaxRadius
+    local minimum = weapon.Blueprint.MinRadius or 0
+    return distanceSquared <= maximum * maximum and distanceSquared >= minimum * minimum
+end
+
 function IsClear(weapon, muzzle)
     if not weapon:WeaponHasTarget() then return true end
     local target = weapon:GetCurrentTargetPos()
@@ -76,7 +88,7 @@ function FindClearTarget(weapon, muzzle, rejected)
     local unit = weapon.unit
     local army = unit.Army
     local bp = weapon.Blueprint
-    local origin = unit:GetPosition(muzzle)
+    local origin = unit:GetPosition()
     if rejected and rejected.GetSource and not rejected:BeenDestroyed() then rejected = rejected:GetSource() end
     local priorities = weapon.ClearTargetPriorities
     if not priorities then
@@ -156,8 +168,5 @@ end
 function GetDistantAttack(weapon)
     local aim, target = GetOrderedAttack(weapon.unit)
     if not aim then return nil end
-    local origin = weapon.unit:GetPosition('MainMuzzle')
-    local dx, dz = aim[1]-origin[1], aim[3]-origin[3]
-    local radius = weapon.Blueprint.MaxRadius
-    if dx*dx+dz*dz > radius*radius then return aim, target end
+    if not IsInRange(weapon, aim) then return aim, target end
 end

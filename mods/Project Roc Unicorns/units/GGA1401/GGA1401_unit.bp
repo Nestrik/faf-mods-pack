@@ -6,7 +6,7 @@ UnitBlueprint {
         DoneBeingBuilt = Sound { Bank = 'XSB', Cue = 'XSB1301_Activate', LodCutoff = 'UnitMove_LodCutoff' },
         ShieldOff = Sound { Bank = 'XSB', Cue = 'XSB4202_On_Off', LodCutoff = 'UnitMove_LodCutoff' },
         ShieldOn = Sound { Bank = 'XSB', Cue = 'XSB4202_On_Off', LodCutoff = 'UnitMove_LodCutoff' },
-        UISelection = Sound { Bank = 'SeraphimSelect', Cue = 'Seraphim_Select_Resource', LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection = Sound { Bank = 'PRU_LocalSeraphimSelect', Cue = 'Select_GGA1401', LodCutoff = 'UnitMove_LodCutoff' },
     },
     AverageDensity = 7000,
     BuildIconSortPriority = 75,

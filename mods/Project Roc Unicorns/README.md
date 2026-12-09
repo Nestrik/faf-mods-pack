@@ -265,6 +265,10 @@ instructions: [approved hover model](source-assets/GGA0401/approved-hover/README
 It is buildable by Seraphim T3 engineers and commanders; its projectile,
 effects, model and wreck are included. [Details](docs/ShaVeyr-GGA2302.md).
 
+## December 2026 Seraphim update
+
+See [Seraphim changes and validation](docs/seraphim-update-2026-12-06.md). This includes Pri-Tok and Za-Slon, current RaZlom and GroKhot effects, AI-Uveso support and user-authored Za-Slon materials.
+
 ## Sonic
 
 Экспериментальный танк UEF T2 с направленной антенной и персональным куполом. Создаётся инженерами UEF T2/T3 и командиром UEF с инженерным улучшением T2/T3; размер строительства 2×3. У антенны отдельные кости горизонтального и вертикального наведения, точка луча находится на конце центрального излучателя. Наземные и воздушные цели; перед выстрелом проверяются рельеф и стены, штатный луч обрабатывает столкновения. Проверка не является полным тестом всех препятствий и поведения поиска цели.

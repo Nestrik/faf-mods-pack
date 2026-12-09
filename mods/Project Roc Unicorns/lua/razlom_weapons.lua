@@ -15,13 +15,35 @@ local AuxBeam = Class(CollisionBeam) {
     TerrainImpactScale = 0.25,
 }
 AuxWeapon = ClassWeapon(BeamWeapon) {
+    -- Weapon radii use horizontal world distance, not aircraft altitude.
+    IsAATargetInRange = function(self)
+        if not self:GetCurrentTarget() then return false end
+        local target = self:GetCurrentTargetPos()
+        if not target then return false end
+        local origin = self.unit:GetPosition()
+        local dx, dz = target[1] - origin[1], target[3] - origin[3]
+        local distance = dx*dx + dz*dz
+        local minimum = self.Blueprint.MinRadius or 0
+        local maximum = self.Blueprint.MaxRadius
+        return distance <= maximum * maximum and distance >= minimum * minimum
+    end,
+    CheckAATargetRange = function(self)
+        if not self:IsAATargetInRange() then
+            self:PlayFxBeamEnd()
+            if self:GetCurrentTarget() then self:ResetTarget() end
+        end
+    end,
     SetWeaponEnabled = function(self, enabled)
         BeamWeapon.SetWeaponEnabled(self, enabled and self.WaterClear ~= false)
     end,
     CanWeaponFire = function(self)
-        return self.WaterClear ~= false and BeamWeapon.CanWeaponFire(self)
+        return self.WaterClear ~= false and self:IsAATargetInRange() and BeamWeapon.CanWeaponFire(self)
     end,
     CreateProjectileAtMuzzle = function(self, muzzle)
+        if not self:IsAATargetInRange() then
+            self:CheckAATargetRange()
+            return
+        end
         local p = self.unit:GetPosition(muzzle)
         if p[2] <= GetSurfaceHeight(p[1],p[3])+.08 then
             self:PlayFxBeamEnd()
@@ -134,9 +156,12 @@ SiegeWeapon = ClassWeapon(ProjectileWeapon) {
             self:ChangeMaxRadius(self.Blueprint.MaxRadius)
             ChangeState(self, self.IdleState)
         end
-        -- Free automatic targeting from an occluded enemy without rewriting orders.
+        -- Release unreachable automatic targets without rewriting player orders.
+        -- A clear shot beyond MaxRadius must not monopolize the weapon.
         if not self.OrderedAttackPursuit and not FirePath.GetOrderedAttack(self.unit)
-            and self:WeaponHasTarget() and not FirePath.IsClear(self, 'MainMuzzle') then
+            and self:WeaponHasTarget()
+            and (not FirePath.IsInRange(self, self:GetCurrentTargetPos())
+                or not FirePath.IsClear(self, 'MainMuzzle')) then
             local target = FirePath.FindClearTarget(self, 'MainMuzzle', self:GetCurrentTarget())
             self:ResetTarget()
             if target then self:SetTargetEntity(target) end

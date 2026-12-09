@@ -1,0 +1,43 @@
+{
+  "source": "User yellow markings only; no source RGB/lighting imported",
+  "body_projection_center": [
+    0.0,
+    1.6939999461174011,
+    0.38499999046325684
+  ],
+  "gun_projection_center": [
+    -0.060499995946884155,
+    3.2450002431869507,
+    1.3309999704360962
+  ],
+  "size": [
+    4096,
+    2048
+  ],
+  "meshes": [
+    {
+      "file": "GGA0407_lod0.scm",
+      "before_sha256": "0b3e197edc67db071aada8f8a33e661b77e3cb951b2bf53c9d5e24ecdf2bb49f",
+      "after_sha256": "f958e40ec74afcab22fe4d69c3ff5b376986105d797529e45e7f0edc530eaefd",
+      "body_top_faces": 276,
+      "gun_top_faces": 138,
+      "gun_side_faces": 136,
+      "triangles": 4624,
+      "only_UV_changed": true
+    },
+    {
+      "file": "GGA0407_lod1.scm",
+      "before_sha256": "8289feb78c15212c4c0510c0b8f4c057018d48862e9410a358d0df5fbaf89d33",
+      "after_sha256": "14a257ef36f229424eaa5fe5ed2d5b9dbae9f46ced1c12c9c9b2396da624fd3f",
+      "body_top_faces": 74,
+      "gun_top_faces": 32,
+      "gun_side_faces": 22,
+      "triangles": 950,
+      "only_UV_changed": true
+    }
+  ],
+  "mask_solid_pixels": {
+    "body": 88269,
+    "gun": 42007
+  }
+}

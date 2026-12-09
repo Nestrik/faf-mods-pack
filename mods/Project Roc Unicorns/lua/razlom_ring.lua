@@ -14,7 +14,10 @@ local function effects(unit)
     local fx = CreateAttachedEmitter(unit, 'MainMuzzle', unit.Army,
         '/mods/Project Roc Unicorns/effects/emitters/razlom_ring_portal_emit.bp')
     unit.Trash:Add(fx)
-    unit.Ring.effects = {fx}
+    local core = CreateAttachedEmitter(unit, 'MainMuzzle', unit.Army,
+        '/mods/Project Roc Unicorns/effects/emitters/razlom_ring_core_emit.bp')
+    unit.Trash:Add(core)
+    unit.Ring.effects = {fx, core}
 end
 
 local function holdAim(unit)

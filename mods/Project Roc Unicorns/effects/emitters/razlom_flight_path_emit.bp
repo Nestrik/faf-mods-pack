@@ -1,0 +1,12 @@
+BeamBlueprint {
+    Blendmode = 3,
+    StartColor = {x=0.65,y=0.65,z=0.65,w=1},
+    EndColor = {x=1,y=1,z=1,w=1},
+    TextureName = '/mods/Project Roc Unicorns/textures/particles/razlom_flight_strip.dds',
+    Thickness = 0.34,
+    Length = 2000,
+    Lifetime = 10,
+    RepeatRate = 0.25,
+    UShift = 0, VShift = 0,
+    LODCutoff = 2000,
+}

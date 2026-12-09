@@ -1,0 +1,8 @@
+-- Native 2D beam, directly attached to the projectile.
+BeamBlueprint {
+ TextureName='/mods/Project Roc Unicorns/textures/particles/zaslon_spear_shaft.dds',
+ Length=9,Thickness=0.18,Lifetime=3,LODCutoff=1000,
+ RepeatRate=0.1,UShift=0,VShift=0,
+ StartColor={w=0,x=1,y=1,z=1},
+ EndColor={w=0,x=1,y=1,z=1},
+}

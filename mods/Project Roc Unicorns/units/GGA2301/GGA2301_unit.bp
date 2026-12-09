@@ -3,7 +3,7 @@ UnitBlueprint {
     Audio = {
         Destroyed = Sound { Bank = 'XSL_Destroy', Cue = 'XSB_Destroy_Huge', LodCutoff = 'UnitMove_LodCutoff' },
         DoneBeingBuilt = Sound { Bank = 'XSB', Cue = 'XSB2301_Activate', LodCutoff = 'UnitMove_LodCutoff' },
-        UISelection = Sound { Bank = 'SeraphimSelect', Cue = 'Seraphim_Select_gun', LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection = Sound { Bank = 'PRU_LocalSeraphimSelect', Cue = 'Select_GGA2301', LodCutoff = 'UnitMove_LodCutoff' },
     },
     BuildIconSortPriority = 120,
     Categories = {

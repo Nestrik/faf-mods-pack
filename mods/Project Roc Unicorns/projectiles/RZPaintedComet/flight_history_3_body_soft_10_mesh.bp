@@ -1,0 +1,8 @@
+MeshBlueprint {
+    LODs = { {
+        MeshName = '/mods/Project Roc Unicorns/projectiles/RZPaintedComet/flight_history_3.scm',
+        AlbedoName = '/mods/Project Roc Unicorns/projectiles/RZPaintedComet/flight_history_red_body_soft_10.dds',
+        ShaderName = 'SonanceFade',
+        LODCutoff = 2500,
+    } },
+}

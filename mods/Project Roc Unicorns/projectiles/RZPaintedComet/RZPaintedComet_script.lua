@@ -1,12 +1,11 @@
-local Base = import('/lua/sim/projectiles/SinglePolyTrailProjectile.lua').SinglePolyTrailProjectile
+local Base = import('/lua/sim/projectiles/EmitterProjectile.lua').EmitterProjectile
+local WorldTracer = import('/mods/Project Roc Unicorns/lua/razlom_world_tracer.lua')
 local EffectTemplate = import('/lua/effecttemplates.lua')
 local Impact = EffectTemplate.SDFExperimentalPhasonProjHit01
 RZPaintedComet = ClassProjectile(Base) {
     -- Continuous overlapping corona particles, without the short white ring bursts.
     FxImpactTrajectoryAligned = false,
     FxTrailOffset = 0,
-    PolyTrail = '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_comet_ribbon_emit.bp',
-    PolyTrailOffset = 0,
     FxTrails = {
         '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_dark_motes_emit.bp',
         '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_stardust_mist_emit.bp',
@@ -14,21 +13,20 @@ RZPaintedComet = ClassProjectile(Base) {
     },
     OnCreate = function(self, inWater)
         Base.OnCreate(self, inWater)
-        for lane, lateral in ipairs({ -0.25, 0.25 }) do
-            CreateTrail(self, -1, self.Army,
-                '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_white_fringe_' .. lane .. '_emit.bp'):OffsetEmitter(lateral, 0, 0)
-        end
-        -- Companion ribbon follows the same history as the existing comet trail.
-        -- Three independent irregular masks and repeat lengths avoid aligned bars.
-        for lane, lateral in ipairs({ -0.14, 0, 0.14 }) do
-            CreateTrail(self, -1, self.Army,
-                '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_irregular_lane_' .. lane .. '_emit.bp'):OffsetEmitter(lateral, 0, 0)
-        end
+        self.WorldTracer = WorldTracer.Start(self)
         CreateAttachedEmitter(self, -1, self.Army,
             '/mods/Project Roc Unicorns/effects/emitters/razlom_painted_orb_shadow_emit.bp')
         CreateEmitterOnEntity(self, self.Army,
             '/effects/emitters/seraphim_experimental_phasonproj_fxtrails_06_emit.bp'):ScaleEmitter(0.65)
         self.Trash:Add(ForkThread(self.StartStaggeredLightning, self))
+    end,
+    OnImpact = function(self, targetType, targetEntity)
+        WorldTracer.Finish(self.WorldTracer,self:GetPosition())
+        Base.OnImpact(self,targetType,targetEntity)
+    end,
+    OnDestroy = function(self)
+        WorldTracer.Finish(self.WorldTracer,self:GetPosition())
+        Base.OnDestroy(self)
     end,
     -- A finite startup thread, owned by the projectile. Layers never reset together.
     StartStaggeredLightning = function(self)

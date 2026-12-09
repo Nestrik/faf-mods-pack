@@ -1,0 +1,1 @@
+MeshBlueprint { LODs = {{ MeshName = '/mods/Project Roc Unicorns/projectiles/RZPaintedComet/flight_history_2.scm', AlbedoName = '/mods/Project Roc Unicorns/projectiles/RZPaintedComet/flight_segment.dds', ShaderName = 'Flat', LODCutoff = 2500, }}, }

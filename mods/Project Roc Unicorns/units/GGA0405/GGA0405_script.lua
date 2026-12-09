@@ -120,6 +120,7 @@ GGA0405 = ClassUnit(Walker) {
                 for label,enabled in pairs(allowed) do
                     local weapon=unit:GetWeaponByLabel(label)
                     weapon.WaterClear=enabled
+                    if label ~= 'MainGun' then weapon:CheckAATargetRange() end
                     if states[label]~=enabled then
                         states[label]=enabled
                         weapon:SetWeaponEnabled(enabled)
