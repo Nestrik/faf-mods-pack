@@ -107,15 +107,18 @@ local function poseBone(unit,bone,orientation,dt)
   end
  end
 end
-local function impact(unit,leg)
- for _,fx in ipairs(import('/lua/effecttemplates.lua').FootFall01) do
-  CreateAttachedEmitter(unit,leg.data.name..'_Clawed_foot',unit.Army,fx):ScaleEmitter(.35)
- end
+local function playLanding(unit)
+ unit:PlayUnitSound('FootFallGeneric')
 end
 
 function Update(unit,dt)
  local g=unit.Gait;if not g then return end
  g.time=g.time+dt
+ local landed=false
+ for _,leg in ipairs(g.legs) do
+  if leg.contactPending then leg.contactPending=false;landed=true end
+ end
+ if landed then playLanding(unit) end
  local pos=unit:GetPosition()
  local origin={pos[1],pos[2],pos[3]}
  local q=horizontalOrientation(unit)
