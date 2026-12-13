@@ -22,7 +22,7 @@ UnitBlueprint {
  Physics={BackUpDistance=6,MotionType='RULEUMT_Land',Elevation=0,BuildOnLayerCaps={LAYER_Land=true},MaxSpeed=2,MaxSpeedReverse=.5,MaxAcceleration=.3,MaxBrake=1.5,TurnRate=35,TurnRadius=1,MaxSteerForce=10,StandUpright=true,SkirtSizeX=4,SkirtSizeZ=4,SkirtOffsetX=-1,SkirtOffsetZ=-0.828888889,MeshExtentsX=3.11133333,MeshExtentsY=2.22266667,MeshExtentsZ=4},
  Footprint={SizeX=2,SizeZ=2},SizeX=1.68888867,SizeY=0.888888667,SizeZ=3.24444467,CollisionOffsetY=0.533333333,
  SelectionCenterOffsetX=0,SelectionCenterOffsetY=0,SelectionCenterOffsetZ=0,SelectionSizeX=1.9,SelectionSizeZ=2.0,SelectionThickness=0.133333333,LifeBarHeight=0.0666666667,LifeBarOffset=1.777778,LifeBarSize=1.777778,
- StrategicIconName='pru_local_development/icon_pru_zaslon',StrategicIconSortPriority=9999,
+ StrategicIconName='Project Roc Unicorns/icon_pru_zaslon',StrategicIconSortPriority=9999,
  Weapon={{
   Label='AAGun',DisplayName='Heavy Rail Cannon',WeaponCategory='Anti Air',RangeCategory='UWRC_AntiAir',
   Audio={Fire=Sound{Bank='PRU_ZaSlonRail',Cue='ZaSlon_Fire',LodCutoff='Weapon_LodCutoff'}},
