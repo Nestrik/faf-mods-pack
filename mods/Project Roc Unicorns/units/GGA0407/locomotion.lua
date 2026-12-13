@@ -57,7 +57,8 @@ function Initialize(unit)
   -- A slightly flexed stance leaves reach for planted steps in either direction.
   desired[1]=d.hip[1]+(desired[1]-d.hip[1])*.84
   desired[3]=d.hip[3]+(desired[3]-d.hip[3])*.84
-  local leg={data=d,walkIdeal={desired[1],desired[2],desired[3]},ideal=desired,foot=ground(add(origin,rotate(q,desired)),d.soleHeight),orientation=q}
+  local edge=d.hipBone:find('_1_') and 1 or d.hipBone:find('_4_') and -1 or 0
+  local leg={data=d,walkIdeal={desired[1],desired[2],desired[3]},ideal=desired,foot=ground(add(origin,rotate(q,desired)),d.soleHeight),orientation=q,edge=edge}
   table.insert(unit.Gait.legs,leg)
  end
  unit.Gait.body=CreateSlider(unit,0)
@@ -80,6 +81,8 @@ function SetStance(unit, deployed)
  local g=unit.Gait;if not g then return end
  g.stanceGoal=deployed
  g.stanceReady=false
+ g.stancePhase=deployed and 'Widen' or (g.bodyOffset or 0)<-.001 and 'Raise' or 'Fold'
+ if deployed then g.feetWideReady=false end
 end
 
 function StanceReady(unit, deployed)
@@ -117,10 +120,8 @@ local function poseBone(unit,bone,orientation,dt)
   end
  end
 end
-local function impact(unit,leg)
- for _,fx in ipairs(import('/lua/effecttemplates.lua').FootFall01) do
-  CreateAttachedEmitter(unit,leg.data.name..'_Clawed_foot',unit.Army,fx):ScaleEmitter(.35)
- end
+local function playServo(unit)
+ unit:PlayUnitSound('FootFallGeneric')
 end
 
 function Update(unit,dt)
@@ -128,18 +129,31 @@ function Update(unit,dt)
  g.time=g.time+dt
  local pos=unit:GetPosition()
  local origin={pos[1],pos[2],pos[3]}
- -- Lower the hull only after all feet are planted in the wider stance.
- -- On packing, raise it first, then bring the feet back in diagonal pairs.
+ -- Widen, fan out the first and fourth pairs, then lower the hull.
+ -- Packing reverses this: raise, fold those pairs, then narrow the others.
  local baseHeight=GetTerrainHeight(origin[1],origin[3])
  local bodyTarget=0
- if g.stanceGoal and g.feetWideReady then bodyTarget=-.16 end
+ if g.stancePhase=='Lower' or g.stancePhase=='Deployed' then bodyTarget=-.16 end
  g.bodyOffset=g.bodyOffset or 0
  g.bodyOffset=g.bodyOffset+clamp(bodyTarget-g.bodyOffset,-.2*dt,.2*dt)
  g.body:SetSpeed(.2)
  g.body:SetGoal(0,bodyTarget,0)
- local wide=g.stanceGoal or g.bodyOffset<-.001
+ local phase=g.stancePhase
+ local wide=phase=='Widen' or phase=='Fan' or phase=='Lower' or phase=='Deployed' or phase=='Raise' or phase=='Fold'
  for _,leg in ipairs(g.legs) do
-  leg.ideal[1]=leg.walkIdeal[1]+(wide and (leg.walkIdeal[1]<0 and -.20 or .20) or 0)
+  local side=leg.walkIdeal[1]<0 and -1 or 1
+  if leg.edge~=0 and (phase=='Fan' or phase=='Lower' or phase=='Deployed' or phase=='Raise') then
+   -- The edge feet form a 45-degree diagonal in the horizontal plane.
+   -- Reducing their lateral offset keeps the two-link IK within reach.
+   leg.ideal[1]=leg.walkIdeal[1]+side*.07
+   leg.ideal[3]=leg.walkIdeal[3]+leg.edge*.47
+  else
+   leg.ideal[1]=leg.walkIdeal[1]+(wide and side*.20 or 0)
+   leg.ideal[3]=leg.walkIdeal[3]
+  end
+  if leg.edge~=0 and (phase=='Fold' or phase=='Narrow' or phase=='Packed') then
+   leg.ideal[1]=leg.walkIdeal[1]
+  end
  end
  local q=horizontalOrientation(unit)
  local measured=dt>0 and mul(sub(origin,g.last),1/dt) or {0,0,0}
@@ -179,10 +193,12 @@ function Update(unit,dt)
  end
  local active=0
  for _ in pairs(g.swings) do active=active+1 end
- -- Four staggered diagonal pairs make a travelling wave; at least four feet support it.
+ -- Start one diagonal pair per tick so each side steps 1, 2, 3, 4 in a wave.
+ -- Two pairs may be airborne at once, leaving at least four feet planted.
  if active<2 then
+  local startGroup=g.nextGroup
   for offset=0,3 do
-   local group=g.nextGroup+offset
+   local group=startGroup+offset
    if group>4 then group=group-4 end
    local error=0
    for _,leg in ipairs(g.legs) do
@@ -194,20 +210,29 @@ function Update(unit,dt)
    end
    if not g.swings[group] and error>(moving and .05 or .023) then
     g.swings[group]={start=g.time,duration=duration}
+    -- One quiet servo pulse when a leg pair starts moving. At most five
+    -- pulses per second even if several pairs transfer in close succession.
+    if g.time-(g.lastServoSound or -1) >= .18 then
+     playServo(unit)
+     g.lastServoSound=g.time
+    end
     for _,leg in ipairs(g.legs) do
      if leg.data.group==group then
       leg.stepFrom={leg.foot[1],leg.foot[2],leg.foot[3]};leg.stepQ=leg.orientation
       local angle=clamp(omega*(duration+.1),-.6,.6)
       local futureQ=qmul({0,math.sin(angle/2),0,math.cos(angle/2)},q)
-      local lead=mul(velocity,duration)
-      if length(lead)>.12 then lead=mul(norm(lead),.12) end
+      -- At the next group cycle the planted foot will have moved behind the
+      -- hull. Land a little ahead of its neutral position so the stance spans
+      -- roughly equal distances in front of and behind the hip.
+      local lead=mul(velocity,duration*1.25)
+      if length(lead)>.55 then lead=mul(norm(lead),.55) end
       leg.stepTo=ground(add(add(origin,lead),rotate(futureQ,leg.ideal)),leg.data.soleHeight)
       leg.targetQ=futureQ
      end
     end
     g.nextGroup=group==4 and 1 or group+1
     active=active+1
-    if active>=2 then break end
+    break
    end
   end
  end
@@ -216,8 +241,15 @@ function Update(unit,dt)
   local neutral=ground(add(origin,rotate(q,leg.ideal)),leg.data.soleHeight)
   if g.swings[leg.data.group] or length(sub(neutral,leg.foot))>.024 then feetReady=false end
  end
- g.feetWideReady=wide and feetReady
- g.stanceReady=feetReady and (g.stanceGoal and math.abs(g.bodyOffset+.16)<.001 or not g.stanceGoal and math.abs(g.bodyOffset)<.001 and not wide)
+ if feetReady then
+  if phase=='Widen' then g.stancePhase='Fan'
+  elseif phase=='Fan' then g.stancePhase='Lower'
+  elseif phase=='Fold' then g.stancePhase='Narrow'
+  elseif phase=='Narrow' then g.stancePhase='Packed' end
+ end
+ if g.stancePhase=='Lower' and math.abs(g.bodyOffset+.16)<.001 and feetReady then g.stancePhase='Deployed' end
+ if g.stancePhase=='Raise' and math.abs(g.bodyOffset)<.001 then g.stancePhase='Fold' end
+ g.stanceReady=g.stanceGoal and g.stancePhase=='Deployed' or not g.stanceGoal and g.stancePhase=='Packed'
  for _,leg in ipairs(g.legs) do
   local d=leg.data
   -- Native bone origin includes the actual interpolated body slider position.
@@ -231,7 +263,6 @@ function Update(unit,dt)
   poseBone(unit,d.hipBone,qmul(inverse(q),hq),dt)
   poseBone(unit,d.shinBone,qmul(inverse(hq),kq),dt)
   poseBone(unit,d.footBone,qmul(inverse(kq),leg.orientation),dt)
-  if leg.landed then leg.landed=false;leg.contactPending=true end
  end
  if g.time >= (g.nextContactCheck or 2) then
   g.nextContactCheck=g.time+10

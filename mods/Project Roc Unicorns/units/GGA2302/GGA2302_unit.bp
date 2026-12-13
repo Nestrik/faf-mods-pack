@@ -152,7 +152,7 @@ UnitBlueprint {
             Label = 'MainGun',
             RenderFireClock = false,
             LeadTarget = true,
-            MinRadius = 15,
+            MinRadius = 25,
             MaxRadius = 75,
             MuzzleChargeDelay = 0,
             MuzzleSalvoDelay = 0,

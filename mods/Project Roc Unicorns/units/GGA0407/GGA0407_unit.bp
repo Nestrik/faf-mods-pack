@@ -14,9 +14,7 @@ UnitBlueprint {
  General={FactionName='Seraphim',UnitName='Za-Slon',Icon='land',SelectionPriority=3,CommandCaps={RULEUCC_Move=true,RULEUCC_Attack=true,RULEUCC_Guard=true,RULEUCC_Patrol=true,RULEUCC_Stop=true,RULEUCC_RetaliateToggle=true}},
  Audio={
   UISelection=Sound{Bank='PRU_ZaSlonSelect',Cue='ZaSlon_Select',LodCutoff='UnitMove_LodCutoff'},
-  AmbientMove=Sound{Bank='XSL',Cue='XSL0304_Move_Loop',LodCutoff='UnitMove_LodCutoff'},
-  StartMove=Sound{Bank='XSL',Cue='XSL0304_Move_Start',LodCutoff='UnitMove_LodCutoff'},
-  StopMove=Sound{Bank='XSL',Cue='XSL0304_Move_Stop',LodCutoff='UnitMove_LodCutoff'},
+  FootFallGeneric=Sound{Bank='PRU_ZaSlonServoQuiet',Cue='ZaSlon_Servo',LodCutoff='UnitMove_LodCutoff'},
   Open=Sound{Bank='XSL',Cue='XSL0304_Legs',LodCutoff='UnitMove_LodCutoff'},
   Close=Sound{Bank='XSL',Cue='XSL0304_Legs',LodCutoff='UnitMove_LodCutoff'},
   Destroyed=Sound{Bank='XSL_Destroy',Cue='XSL_Destroy_Land_Lrg',LodCutoff='UnitMove_LodCutoff'}},

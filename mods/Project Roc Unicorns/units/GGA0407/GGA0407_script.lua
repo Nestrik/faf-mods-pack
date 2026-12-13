@@ -3,6 +3,7 @@ local Base = import('/lua/seraphimunits.lua').SLandUnit
 local Commands = import('/lua/sim/commands/shared.lua').UnitQueueDataToCommand
 local WeaponBase = import('/lua/sim/Weapon.lua').Weapon
 local Cannon = import('/lua/sim/weapons/DefaultProjectileWeapon.lua').DefaultProjectileWeapon
+local PatrolCombatHold = 4
 
 GGA0407 = ClassUnit(Base) {
     OnCreate = function(self)
@@ -46,20 +47,36 @@ GGA0407 = ClassUnit(Base) {
                 local info = order and Commands[order.commandType]
                 local kind = info and info.Type
                 if not kind or kind == 'Stop' then return false end
-                -- Guard remains queued while stationary beside its target.
-                -- Native motion events will pack us when that target moves.
-                if kind == 'Guard' then return self.Moving or false end
+                -- Guard stays queued beside its target. Native motion packs us
+                -- when the guarded unit moves again.
+                if kind == 'Guard' then
+                    return self.Moving or false
+                end
+                -- Target handoffs briefly clear the current target. Stay
+                -- deployed through that gap, then resume patrol after the
+                -- combat area has been quiet for a few seconds.
+                if kind == 'Patrol' or kind == 'FormPatrol' then
+                    local now = GetGameTimeSeconds()
+                    if self:GetCurrentTarget() then self.LastPatrolTargetTime = now end
+                    return self.Moving or now - (self.LastPatrolTargetTime or -100) >= PatrolCombatHold
+                end
                 if kind == 'Attack' or kind == 'FormAttack' then
                     local target = order.target
                     local pos = target and not target.Dead and not target:BeenDestroyed() and target:GetPosition()
                     if not pos and order.x and order.z then pos = {order.x, order.y or 0, order.z} end
+                    if not pos and self:GetCurrentTarget() then pos = self:GetCurrentTargetPos() end
                     if not pos then return false end
                     local own = self.unit:GetPosition()
                     local dx, dz = pos[1]-own[1], pos[3]-own[3]
-                    return dx*dx+dz*dz > self.Blueprint.MaxRadius*self.Blueprint.MaxRadius
+                    local needsApproach = dx*dx+dz*dz > self.Blueprint.MaxRadius*self.Blueprint.MaxRadius
+                    if not needsApproach then
+                        -- Automatic attacks replace patrol briefly. Remember
+                        -- their live target even if the patrol phase has none.
+                        self.LastPatrolTargetTime = GetGameTimeSeconds()
+                    end
+                    return needsApproach
                 end
-                return kind == 'Move' or kind == 'FormMove' or kind == 'Patrol'
-                    or kind == 'FormPatrol' or kind == 'Guard' or kind == 'AggressiveMove'
+                return kind == 'Move' or kind == 'FormMove' or kind == 'AggressiveMove'
                     or kind == 'FormAggressiveMove' or kind == 'AssistMove'
             end,
             PackAndMove = function(self)
@@ -173,6 +190,9 @@ GGA0407 = ClassUnit(Base) {
             end,
 
             WeaponUnpackingState = State(Cannon.WeaponUnpackingState) {
+                -- Keep the controller alive while the mount opens. Disabling
+                -- and re-enabling it makes the visible turret jump to its aim.
+                WeaponAimWantEnabled = true,
                 Main = function(self)
                     self.unit:SetBusy(true)
                     if self.Blueprint.WeaponUnpackLocksMotion then
@@ -192,15 +212,21 @@ GGA0407 = ClassUnit(Base) {
             WeaponPackingState = State(Cannon.WeaponPackingState) {
                 -- Losing a target does not disable a stationary deployed gun.
                 WeaponWantEnabled = true,
-                -- Target loss also enters this state. Keep aim alive until Main
-                -- actually accepts a movement request; PlayFxWeaponPackSequence
-                -- disables it and updates the native state cache before folding.
+                -- Target loss also enters this state. Keep aim alive across
+                -- that transition instead of snapping the turret to reset.
                 WeaponAimWantEnabled = true,
                 Main = function(self)
                     -- Losing an aircraft does not collapse an emplaced AA gun.
+                    if not self.Moving and not self:HasMovementOrder() then
+                        self.MoveRequested = false
+                    end
                     if not self.MoveRequested or self.WeaponPackState == 'Packed' then
                         self.PackStarting = false
-                        ChangeState(self, self.IdleState)
+                        if self.Deployed and self:GetCurrentTarget() then
+                            ChangeState(self, self.RackSalvoFireReadyState)
+                        else
+                            ChangeState(self, self.IdleState)
+                        end
                         return
                     end
                     -- Only a real movement/packing transition disables fire.
@@ -216,18 +242,27 @@ GGA0407 = ClassUnit(Base) {
                     self.PackStarting = false
                     ChangeState(self, self.IdleState)
                 end,
-                -- A newly acquired target must not cancel the user's move order.
-                OnGotTarget = function(self) end,
+                OnGotTarget = function(self)
+                    -- A new aircraft can arrive between native OnLostTarget
+                    -- and this state's Main. Keep firing if we are not moving.
+                    if self.MoveRequested and self:HasMovementOrder() then return end
+                    self.MoveRequested = false
+                    WeaponBase.OnGotTarget(self)
+                    self.unit:OnGotTarget(self)
+                    if self.Deployed and self.WeaponPackState == 'Unpacked' then
+                        ChangeState(self, self.RackSalvoFireReadyState)
+                    else
+                        ChangeState(self, self.WeaponUnpackingState)
+                    end
+                end,
                 OnFire = function(self) end,
             },
 
             PlayFxWeaponPackSequence = function(self)
                 self.WeaponPackState = 'Packing'
                 self.Deployed = false
-                -- Use the native controller lifecycle, without zero-width firing
-                -- arcs or a controller kept alive against its weapon state.
-                self.WeaponAimIsEnabled = false
-                self:AimManipulatorSetEnabled(false)
+                -- Keep aim active while the mount folds so the turret returns
+                -- smoothly instead of snapping to its default yaw.
                 self.unit.LowerJoint:SetSpeed(22)
                 self.unit.DeployJoint:SetSpeed(22)
                 self.unit.LowerJoint:SetGoal(-48.7)

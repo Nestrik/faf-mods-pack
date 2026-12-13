@@ -10,6 +10,7 @@ UnitBlueprint {
   CommandCaps={RULEUCC_Move=true,RULEUCC_Guard=true,RULEUCC_Repair=true,RULEUCC_Stop=true,RULEUCC_Pause=true}},
  Audio={
   UISelection=Sound{Bank='PRU_LocalSeraphimSelect',Cue='Select_GGA0406',LodCutoff='UnitMove_LodCutoff'},
+  FootFallGeneric=Sound{Bank='PRU_PriTokSteps',Cue='PriTok_Footfall',LodCutoff='UnitMove_LodCutoff'},
   Construct=Sound{Bank='XSL',Cue='XSL0309_Construct_Start',LodCutoff='Weapon_LodCutoff'},
   ConstructLoop=Sound{Bank='XSL',Cue='XSL0309_Construct_Loop',LodCutoff='Weapon_LodCutoff'},
   Destroyed=Sound{Bank='XSL_Destroy',Cue='XSL_Destroy_Land_Lrg',LodCutoff='UnitMove_LodCutoff'}},
