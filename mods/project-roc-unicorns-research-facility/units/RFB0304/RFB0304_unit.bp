@@ -1,0 +1,54 @@
+UnitBlueprint {
+    Description = 'Research Facility',
+    BuildIconSortPriority = 120,
+    Categories = {
+        'SERAPHIM', 'BUILTBYCOMMANDER', 'BUILTBYTIER3ENGINEER',
+        'DRAGBUILD', 'LAND', 'PRODUCTFA', 'RECLAIMABLE', 'SELECTABLE',
+        'SIZE16', 'SORTCONSTRUCTION', 'STRUCTURE', 'TECH3', 'VISIBLETORECON',
+    },
+    Defense = { ArmorType = 'Structure', Health = 14000, MaxHealth = 14000, RegenRate = 0 },
+    Display = {
+        MeshBlueprint = '/units/xsb0301/xsb0301_mesh',
+        UniformScale = 0.05,
+        Tarmacs = {{ Albedo = 'Tarmacs/Tar12x_seraphim_01_albedo', Normal = 'Tarmacs/Tar12x_seraphim_01_normals',
+            Length = 12.8, Width = 12.8, Orientations = { 0 }, DeathLifetime = 300, FadeOut = 150, RemoveWhenDead = false }},
+    },
+    Economy = { BuildCostEnergy = 47400, BuildCostMass = 5220, BuildTime = 12000, BuildRate = 5000 / 3 },
+    Enhancements = {
+        Slots = { LCH = { name = 'Research', x = 0, y = 0 } },
+        ShieldResearch1 = {
+            Name = 'Shield Strength I (+10%)', Icon = 'ss', Slot = 'LCH',
+            BuildCostMass = 12000, BuildCostEnergy = 240000, BuildTime = 100000,
+        },
+        ShieldResearch2 = {
+            Name = 'Shield Strength II (+20%)', Icon = 'ss', Slot = 'LCH',
+            Prerequisite = 'ShieldResearch1',
+            BuildCostMass = 24000, BuildCostEnergy = 480000, BuildTime = 200000,
+        },
+        ShieldResearch3 = {
+            Name = 'Shield Strength III (+30%)', Icon = 'ss', Slot = 'LCH',
+            Prerequisite = 'ShieldResearch2',
+            BuildCostMass = 36000, BuildCostEnergy = 720000, BuildTime = 300000,
+        },
+    },
+    Footprint = { SizeX = 5, SizeZ = 5 },
+    General = {
+        CommandCaps = { RULEUCC_Stop = true, RULEUCC_Pause = true },
+        FactionName = 'Seraphim', Icon = 'land', SelectionPriority = 5,
+        UnitName = 'Research Facility',
+    },
+    Intel = { VisionRadius = 20 },
+    Interface = { HelpText = 'Research upgrades increase the maximum strength of your shields.' },
+    LifeBarHeight = 0.075, LifeBarOffset = 2, LifeBarSize = 4.5,
+    Physics = {
+        BuildOnLayerCaps = { LAYER_Land = true },
+        DragCoefficient = 0.2, FlattenSkirt = true, MaxGroundVariation = 1.1,
+        MotionType = 'RULEUMT_None', SkirtOffsetX = -1.5, SkirtOffsetZ = -1.5,
+        SkirtSizeX = 8, SkirtSizeZ = 8,
+    },
+    SelectionSizeX = 2.25, SelectionSizeZ = 3, SelectionThickness = 0.3,
+    SizeX = 3.1, SizeY = 0.8, SizeZ = 3.6,
+    StrategicIconName = 'icon_structure3_generic', StrategicIconSortPriority = 210,
+    Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', EnergyMult = 0,
+        HealthMult = 0.9, MassMult = 0.9, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true } },
+}

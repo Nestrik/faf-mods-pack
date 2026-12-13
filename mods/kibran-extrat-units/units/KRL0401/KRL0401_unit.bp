@@ -1,0 +1,93 @@
+UnitBlueprint {
+    Description = 'Experimental Armored Assault Walker',
+    Categories = {
+        'CYBRAN', 'EXPERIMENTAL', 'MOBILE', 'LAND', 'BOT', 'AMPHIBIOUS',
+        'DIRECTFIRE', 'ANTIAIR', 'ANTIMISSILE', 'OVERLAYDIRECTFIRE', 'OVERLAYANTIAIR', 'OVERLAYDEFENSE',
+        'BUILTBYTIER3ENGINEER', 'BUILTBYTIER3COMMANDER', 'NEEDMOBILEBUILD',
+        'PRODUCTFA', 'SELECTABLE', 'RECLAIMABLE', 'VISIBLETORECON',
+    },
+    Defense = {
+        ArmorType = 'Experimental', Health = 96000, MaxHealth = 96000, RegenRate = 1,
+        SurfaceThreatLevel = 190, AirThreatLevel = 120, EconomyThreatLevel = 3000,
+    },
+    Display = {
+        UniformScale = 0.22,
+        AnimationWalk = '/units/xrl0305/xrl0305_awalk.sca',
+        AnimationWalkRate = 1.5 * 2 / (4 * 2.4),
+        Mesh = { IconFadeInZoom = 250, LODs = {{ LODCutoff = 550, ShaderName = 'Unit' }} },
+        Abilities = { '<LOC ability_amphibious>Amphibious', 'Tactical Missile Defense' },
+    },
+    Economy = { BuildCostMass = 34000, BuildCostEnergy = 390000, BuildTime = 54000 },
+    General = {
+        UnitName = 'Bastion', FactionName = 'Cybran', Icon = 'amph',
+        CommandCaps = {
+            RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true,
+            RULEUCC_Patrol = true, RULEUCC_RetaliateToggle = true, RULEUCC_Stop = true,
+        },
+    },
+    Intel = { VisionRadius = 44, WaterVisionRadius = 32 },
+    Footprint = { SizeX = 4, SizeZ = 4 },
+    Physics = {
+        BuildOnLayerCaps = { LAYER_Land = true }, MotionType = 'RULEUMT_Amphibious',
+        MaxSpeed = 2, MaxSpeedReverse = 1.4, MaxAcceleration = 1.6, MaxBrake = 2,
+        TurnRadius = 0, TurnRate = 40, DragCoefficient = 0.2, StandUpright = true,
+        LayerChangeOffsetHeight = -3.6, SkirtSizeX = 7, SkirtSizeZ = 7,
+        SkirtOffsetX = -1.5, SkirtOffsetZ = -1.5,
+    },
+    SizeX = 5.5, SizeY = 7.9, SizeZ = 5.8,
+    SelectionSizeX = 3.7, SelectionSizeZ = 3.5, SelectionThickness = 0.45,
+    LifeBarHeight = 0.075, LifeBarOffset = 8.4, LifeBarSize = 4,
+    StrategicIconName = 'icon_experimental_generic', StrategicIconSortPriority = 175,
+    Weapon = {},
+}
+
+-- Inherit FAF's actual projectile, effects, cadence, priorities and intercept rules.
+-- Every copy owns its aim manipulator and racks. Stock blueprints are read-only.
+SetModBlueprintFunction(function(bps)
+    local unit = bps.Unit.krl0401
+    local brick = bps.Unit.xrl0305
+    unit.Audio = table.deepcopy(brick.Audio)
+    unit.Wreckage = table.deepcopy(brick.Wreckage)
+    unit.Display.MeshBlueprintWrecked = brick.Display.MeshBlueprintWrecked
+    unit.Weapon = {}
+
+    local function mount(source, sourceLabel, label, muzzleCount)
+        local template
+        for _, weapon in ipairs(source.Weapon) do
+            if weapon.Label == sourceLabel then
+                template = weapon
+                break
+            end
+        end
+        local weapon = table.deepcopy(assert(template, 'Missing stock weapon ' .. sourceLabel))
+        weapon.Label = label
+        weapon.BlueprintId = unit.BlueprintId .. '-' .. (table.getn(unit.Weapon) + 1) .. '-' .. label
+        weapon.TurretBoneYaw = label
+        weapon.TurretBonePitch = label .. 'Pitch'
+        weapon.TurretBoneMuzzle = label .. 'M1'
+        local muzzles = {}
+        for i = 1, muzzleCount do
+            muzzles[i] = label .. 'M' .. i
+        end
+        weapon.RackBones = {{ RackBone = weapon.TurretBonePitch, MuzzleBones = muzzles }}
+        weapon.RackRecoilDistance = 0
+        weapon.FireTargetLayerCapsTable = { Land = 'Air' }
+        table.insert(unit.Weapon, weapon)
+        return weapon
+    end
+
+    for _, side in ipairs({ 'Right', 'Left' }) do
+        local gun = mount(bps.Unit.xrl0403, 'ParticleGun' .. side, 'Proton' .. side, 2)
+        gun.FireTargetLayerCapsTable = { Land = 'Land' }
+        gun.AutoInitiateAttackCommand = side == 'Right'
+        gun.SlavedToBody = false
+        -- The two side arcs overlap by 30 degrees at the front and rear.
+        gun.TurretYaw = side == 'Left' and 90 or -90
+        gun.TurretYawRange = 105
+    end
+    for i = 1, 4 do
+        mount(bps.Unit.urb2304, 'Missile01', 'Sam' .. i, 4)
+        mount(bps.Unit.urb2204, 'AAGun', 'Flak' .. i, 2)
+    end
+    mount(bps.Unit.urb4201, 'Turret01', 'Zapper', 1)
+end)

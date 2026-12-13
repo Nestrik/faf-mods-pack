@@ -1,7 +1,7 @@
 name = "Project Roc Base Mecanics"
-uid = "ff725d81-9944-4c37-9c35-fbe5000e4056-2"
-version = 2
-description = "Shield assistance consumes energy only. Hull repairs retain their usual cost."
+uid = "ff725d81-9944-4c37-9c35-fbe5000e4056-4"
+version = 4
+description = "Energy-only shield assistance, upgraded hydrocarbon plants and experimental mass extractors."
 author = "nestrik"
 selectable = true
 enabled = true

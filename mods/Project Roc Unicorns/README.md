@@ -69,16 +69,16 @@ Optional M28AI v327 hooks recognize the reactor as power and allow replacing a n
 
 ## Mass fabricator line
 
-Each tier uses its corresponding model set originally from `seraphim_t1_fabricator`: T1 uses `zsb1106`, T2 uses `zsb1206`, and T3 uses `zsb1306`. Their two LODs, textures, and active work animations are stored inside this mod under each unit's folder. Placement uses the native 2×2 skirt and its `-0.5` offsets, without an explicit `Footprint` field. Each tier applies the same adjacency bonus table and mass production rate as a mass extractor of that tier. The mod uses a conversion rate of 150 energy per 1 mass produced, instead of the standard 200: at full output, T1 uses 300 energy/s, T2 uses 900 energy/s, and T3 uses 2,700 energy/s.
+Each tier uses its corresponding model set originally from `seraphim_t1_fabricator`: T1 uses `zsb1106`, T2 uses `zsb1206`, and T3 uses `zsb1306`. Their two LODs, textures, and active work animations are stored inside this mod under each unit's folder. Placement uses the native 2×2 skirt and its `-0.5` offsets, without an explicit `Footprint` field. At full output, T1 uses 300 energy/s, T2 uses 400 energy/s, and T3 uses 2,700 energy/s.
 
 The T1 fabricator is buildable by Seraphim engineers at T1–T3 and by commanders only after they reach T2, following the Hydrocarbon Power Plant builder categories. T1 and T2 have `BuildRate = 10`, matching the Hydrocarbon upgrade example, so they can perform their own next-tier upgrades; T3 is the final tier.
 
-The build costs and build points for each tier are listed below. Energy upkeep follows the 150-energy-per-mass rate at each tier's full mass production:
+The build costs, build points and energy upkeep for the custom Seraphim line are listed below:
 
 | Tier | Mass | Energy | Build points | Mass production | Energy consumption |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | T1 | 36 | 360 | 60 | 2/s | 300/s |
-| T2 | 900 | 5,400 | 900 | 6/s | 900/s |
+| T2 | 900 | 5,400 | 900 | 6/s | 400/s |
 | T3 | 4,600 | 31,625 | 2,875 | 18/s | 2,700/s |
 
 The stock Seraphim T2 fabricator blueprint `XSB1104` is removed from the active unit blueprint table. The stock T3 fabricator `XSB1303` remains available alongside the mod's custom T3 fabricator.
@@ -184,7 +184,7 @@ placement verification is pending.
 
 ## Cybran: Iron Nest
 
-`GRB2401` Iron Nest is an experimental mobile Cybran artillery unit. It has **22,000 health**, **0.5 regeneration**, **50 vision**, and **2 movement speed**. It costs **11,000 mass / 340,000 energy / 8,000 build time** and can be built by a Cybran T3 engineer or a commander with T3 Engineering.
+`GRB2401` Iron Nest is an experimental amphibious mobile Cybran artillery unit, configured to travel along the seabed. Underwater movement and weapon behavior require in-game verification. It has **22,000 health**, **0.5 regeneration**, **50 vision**, and **2 movement speed**. It costs **11,000 mass / 340,000 energy / 8,000 build time** and can be built by a Cybran T3 engineer or a commander with T3 Engineering.
 
 Its weapon uses FAF's automatic targeting priorities, preferring land mobile units and retaining other valid surface targets. Its firing range remains 60–190; targets must be detected and the obstruction guard can block a shot. The collision box uses the stock Monkeylord's dimensions and vertical offset, while footfall damage remains active. This smaller box also changes where projectiles can hit; movement through small units and targeting require in-game verification.
 
@@ -294,9 +294,11 @@ See [Seraphim changes and validation](docs/seraphim-update-2026-12-06.md). This 
 
 Sonic: плотность столкновений повышена до 45000 узким хуком после стандартной обработки FAF (здоровье не меняется). Добавлены штатные следы гусениц на подходящей поверхности; размер и частота взяты по примеру UEF и подогнаны под шасси. Плотность, поведение столкновений и внешний вид следов требуют проверки в матче.
 
+Sonic без приказов отъезжает за границу стройплощадки, когда строитель той же армии подходит выполнять текущий заказ. Точка выезда учитывает габариты танка и доступность маршрута. Расчётный зазор между корпусом и краем площадки составляет 3 игровые единицы.
+
 ## Mobile Hive (`CRL0401`)
 
-Экспериментальный гусеничный инженер Cybran с купольным щитом, защитой от тактических ракет и автоматической помощью в строительстве, ремонте и сборе обломков. Автоматические задачи выполняет сама станция, когда она стоит без приказов. [Характеристики и состояние проверки](docs/MobileHive.md).
+Экспериментальный гусеничный инженер-амфибия Cybran с купольным щитом, защитой от тактических ракет и автоматической помощью в строительстве, ремонте и сборе обломков. Автоматические задачи выполняет сама станция, когда она стоит без приказов. [Характеристики и состояние проверки](docs/MobileHive.md).
 
 ## Bulwark T1 (`CRB1101`)
 

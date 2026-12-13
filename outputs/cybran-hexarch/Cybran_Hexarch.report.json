@@ -1,0 +1,101 @@
+{
+  "name": "Hexarch",
+  "blender": "5.2.3 LTS",
+  "geometry": {
+    "body": {
+      "budget": 1450,
+      "triangles": 992,
+      "vertices": 576
+    },
+    "legs": {
+      "budget": 3900,
+      "triangles": 3852,
+      "vertices": 2130
+    },
+    "launchers": {
+      "budget": 2100,
+      "triangles": 1284,
+      "vertices": 702
+    },
+    "laser": {
+      "budget": 1250,
+      "triangles": 680,
+      "vertices": 374
+    }
+  },
+  "model_triangles": 6808,
+  "model_budget": 8700,
+  "bones": 34,
+  "animation_actions": [
+    "01 | Alternating tripod gait",
+    "02 | Three rocket mounts",
+    "03 | Direct laser aim"
+  ],
+  "profile": "tripod_walker",
+  "faction": "Cybran",
+  "tier": "Experimental",
+  "frames": [
+    1,
+    252
+  ],
+  "fps": 48,
+  "gait_samples": {
+    "3_support_3_swing": 206,
+    "exchange_or_stopped": 46
+  },
+  "support_counts_by_tripod": {
+    "A": 103,
+    "B": 103
+  },
+  "max_foot_target_error": 2.99e-06,
+  "max_planted_foot_drift_per_frame": 4.8e-06,
+  "max_weapon_emitter_error": 4.8e-07,
+  "launch_events": [
+    {
+      "frame": 67,
+      "tube": "Rack_1_Tube_1",
+      "upward_component": 0.898794
+    },
+    {
+      "frame": 67,
+      "tube": "Rack_1_Tube_2",
+      "upward_component": 0.898794
+    },
+    {
+      "frame": 89,
+      "tube": "Rack_2_Tube_1",
+      "upward_component": 0.898794
+    },
+    {
+      "frame": 89,
+      "tube": "Rack_2_Tube_2",
+      "upward_component": 0.898794
+    },
+    {
+      "frame": 114,
+      "tube": "Rack_3_Tube_1",
+      "upward_component": 0.898794
+    },
+    {
+      "frame": 114,
+      "tube": "Rack_3_Tube_2",
+      "upward_component": 0.898794
+    }
+  ],
+  "laser_frames": [
+    147,
+    178
+  ],
+  "tripods": {
+    "A": [
+      "L_Front",
+      "L_Rear",
+      "R_Mid"
+    ],
+    "B": [
+      "L_Mid",
+      "R_Front",
+      "R_Rear"
+    ]
+  }
+}

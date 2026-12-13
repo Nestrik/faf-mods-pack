@@ -1,0 +1,54 @@
+UnitBlueprint {
+    Description = 'Research Facility',
+    BuildIconSortPriority = 120,
+    Categories = {
+        'AEON', 'BUILTBYCOMMANDER', 'BUILTBYTIER3ENGINEER',
+        'DRAGBUILD', 'LAND', 'PRODUCTFA', 'RECLAIMABLE', 'SELECTABLE',
+        'SIZE16', 'SORTCONSTRUCTION', 'STRUCTURE', 'TECH3', 'VISIBLETORECON',
+    },
+    Defense = { ArmorType = 'Structure', Health = 12800, MaxHealth = 12800, RegenRate = 0 },
+    Display = {
+        MeshBlueprint = '/units/uab0301/uab0301_mesh',
+        UniformScale = 0.275,
+        Tarmacs = {{ Albedo = 'Tarmacs/Tar12x_aeon_01_albedo', Normal = 'Tarmacs/Tar12x_aeon_01_normals',
+            Length = 12.8, Width = 12.8, Orientations = { 0 }, DeathLifetime = 300, FadeOut = 150, RemoveWhenDead = false }},
+    },
+    Economy = { BuildCostEnergy = 47400, BuildCostMass = 5220, BuildTime = 12000, BuildRate = 5000 / 3 },
+    Enhancements = {
+        Slots = { LCH = { name = 'Research', x = 0, y = 0 } },
+        EngineerResearch1 = {
+            Name = 'Engineer Efficiency I (+50%)', Icon = 'aes', Slot = 'LCH',
+            BuildCostMass = 1500, BuildCostEnergy = 25000, BuildTime = 100000,
+        },
+        EngineerResearch2 = {
+            Name = 'Engineer Efficiency II (+100%)', Icon = 'ees', Slot = 'LCH',
+            Prerequisite = 'EngineerResearch1',
+            BuildCostMass = 3000, BuildCostEnergy = 50000, BuildTime = 200000,
+        },
+        EngineerResearch3 = {
+            Name = 'Engineer Efficiency III (+150%)', Icon = 'ees', Slot = 'LCH',
+            Prerequisite = 'EngineerResearch2',
+            BuildCostMass = 4500, BuildCostEnergy = 75000, BuildTime = 300000,
+        },
+    },
+    Footprint = { SizeX = 5, SizeZ = 5 },
+    General = {
+        CommandCaps = { RULEUCC_Stop = true, RULEUCC_Pause = true },
+        FactionName = 'Aeon', Icon = 'land', SelectionPriority = 5,
+        UnitName = 'Research Facility',
+    },
+    Intel = { VisionRadius = 20 },
+    Interface = { HelpText = 'Research upgrades increase engineer build power.' },
+    LifeBarHeight = 0.075, LifeBarOffset = 2, LifeBarSize = 4.5,
+    Physics = {
+        BuildOnLayerCaps = { LAYER_Land = true },
+        DragCoefficient = 0.2, FlattenSkirt = true, MaxGroundVariation = 1.1,
+        MotionType = 'RULEUMT_None', SkirtOffsetX = -1.5, SkirtOffsetZ = -1.5,
+        SkirtSizeX = 8, SkirtSizeZ = 8,
+    },
+    SelectionSizeX = 2.75, SelectionSizeZ = 2.75, SelectionThickness = 0.3,
+    SizeX = 3.6, SizeY = 1, SizeZ = 3.6,
+    StrategicIconName = 'icon_structure3_generic', StrategicIconSortPriority = 210,
+    Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', EnergyMult = 0,
+        HealthMult = 0.9, MassMult = 0.9, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true } },
+}

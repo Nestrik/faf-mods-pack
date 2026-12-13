@@ -1,0 +1,41 @@
+{
+  "profile": "tripod_walker",
+  "name": "Hexarch",
+  "faction": "Cybran",
+  "tier": "Experimental",
+  "role": "Шестиногая экспериментальная машина. Три спаренные установки воздушного пуска и одно крупное лазерное орудие прямой наводки.",
+  "appearance": {
+    "palette": ["#26282c", "#df322d"]
+  },
+  "body": {
+    "width": 3.55,
+    "length": 4.90,
+    "hip_height": 2.27
+  },
+  "walk": {
+    "legs": 6,
+    "stride": 1.65,
+    "lift": 0.59,
+    "cycles": 4,
+    "start": 17,
+    "stop": 225
+  },
+  "weapons": {
+    "launchers": 3,
+    "missiles_per_launcher": 2,
+    "launch_pitch_deg": 64,
+    "laser": true,
+    "launch_frames": [67, 89, 114],
+    "laser_frames": [147, 178]
+  },
+  "animation": {
+    "fps": 48,
+    "end": 252
+  },
+  "budget": {
+    "body": 1450,
+    "legs": 3900,
+    "launchers": 2100,
+    "laser": 1250
+  }
+}

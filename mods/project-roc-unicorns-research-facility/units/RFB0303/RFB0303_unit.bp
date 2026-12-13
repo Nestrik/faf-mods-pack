@@ -1,0 +1,54 @@
+UnitBlueprint {
+    Description = 'Research Facility',
+    BuildIconSortPriority = 120,
+    Categories = {
+        'CYBRAN', 'BUILTBYCOMMANDER', 'BUILTBYTIER3ENGINEER',
+        'DRAGBUILD', 'LAND', 'PRODUCTFA', 'RECLAIMABLE', 'SELECTABLE',
+        'SIZE16', 'SORTCONSTRUCTION', 'STRUCTURE', 'TECH3', 'VISIBLETORECON',
+    },
+    Defense = { ArmorType = 'Structure', Health = 11000, MaxHealth = 11000, RegenRate = 40 },
+    Display = {
+        MeshBlueprint = '/units/urb0301/urb0301_mesh',
+        UniformScale = 0.05,
+        Tarmacs = {{ Albedo = 'Tarmacs/Tar12x_cybran_01_albedo', Normal = 'Tarmacs/Tar12x_cybran_01_normals',
+            Length = 12.8, Width = 12.8, Orientations = { 0 }, DeathLifetime = 300, FadeOut = 150, RemoveWhenDead = false }},
+    },
+    Economy = { BuildCostEnergy = 47400, BuildCostMass = 5220, BuildTime = 12000, BuildRate = 5000 / 3 },
+    Enhancements = {
+        Slots = { LCH = { name = 'Research', x = 0, y = 0 } },
+        CybranIntelResearch1 = {
+            Name = 'Electronic Warfare I', Icon = 'aes', Slot = 'LCH',
+            BuildCostMass = 12000, BuildCostEnergy = 240000, BuildTime = 100000,
+        },
+        CybranIntelResearch2 = {
+            Name = 'Electronic Warfare II', Icon = 'ees', Slot = 'LCH',
+            Prerequisite = 'CybranIntelResearch1',
+            BuildCostMass = 24000, BuildCostEnergy = 480000, BuildTime = 200000,
+        },
+        CybranIntelResearch3 = {
+            Name = 'Electronic Warfare III', Icon = 'ees', Slot = 'LCH',
+            Prerequisite = 'CybranIntelResearch2',
+            BuildCostMass = 36000, BuildCostEnergy = 720000, BuildTime = 300000,
+        },
+    },
+    Footprint = { SizeX = 5, SizeZ = 5 },
+    General = {
+        CommandCaps = { RULEUCC_Stop = true, RULEUCC_Pause = true },
+        FactionName = 'Cybran', Icon = 'land', SelectionPriority = 5,
+        UnitName = 'Research Facility',
+    },
+    Intel = { VisionRadius = 20 },
+    Interface = { HelpText = 'Research electronic countermeasures for Cybran land units.' },
+    LifeBarHeight = 0.075, LifeBarOffset = 2.25, LifeBarSize = 4.5,
+    Physics = {
+        BuildOnLayerCaps = { LAYER_Land = true },
+        DragCoefficient = 0.2, FlattenSkirt = true, MaxGroundVariation = 1.1,
+        MotionType = 'RULEUMT_None', SkirtOffsetX = -1.5, SkirtOffsetZ = -1.5,
+        SkirtSizeX = 8, SkirtSizeZ = 8,
+    },
+    SelectionSizeX = 3.25, SelectionSizeZ = 3, SelectionThickness = 0.3,
+    SizeX = 4.3, SizeY = 1, SizeZ = 4.3,
+    StrategicIconName = 'icon_structure3_generic', StrategicIconSortPriority = 210,
+    Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', EnergyMult = 0,
+        HealthMult = 0.9, MassMult = 0.9, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true } },
+}

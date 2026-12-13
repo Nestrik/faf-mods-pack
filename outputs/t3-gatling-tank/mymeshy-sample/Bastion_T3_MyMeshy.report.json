@@ -1,0 +1,151 @@
+{
+  "name": "Bastion T3",
+  "blender": "5.2.3 LTS",
+  "geometry": {
+    "chassis": {
+      "budget": 700,
+      "triangles": 684,
+      "vertices": 424
+    },
+    "turret": {
+      "budget": 600,
+      "triangles": 592,
+      "vertices": 481
+    },
+    "gatling": {
+      "budget": 950,
+      "triangles": 900,
+      "vertices": 458
+    },
+    "tracks": {
+      "budget": 1500,
+      "triangles": 1456,
+      "vertices": 832
+    },
+    "rollers": {
+      "budget": 650,
+      "triangles": 640,
+      "vertices": 360
+    }
+  },
+  "model_triangles": 4272,
+  "model_budget": 4400,
+  "bones": 67,
+  "animation_actions": [
+    "01 | Drive and track loops",
+    "02 | Turret aim",
+    "03 | Gatling spin"
+  ],
+  "track_links_per_side": 26,
+  "shot_samples": [
+    {
+      "frame": 73,
+      "barrel": 1,
+      "station_error": 3.4e-07
+    },
+    {
+      "frame": 79,
+      "barrel": 6,
+      "station_error": 2.4e-07
+    },
+    {
+      "frame": 85,
+      "barrel": 5,
+      "station_error": 0.0
+    },
+    {
+      "frame": 91,
+      "barrel": 4,
+      "station_error": 0.0
+    },
+    {
+      "frame": 97,
+      "barrel": 3,
+      "station_error": 4.8e-07
+    },
+    {
+      "frame": 103,
+      "barrel": 2,
+      "station_error": 0.0
+    },
+    {
+      "frame": 109,
+      "barrel": 1,
+      "station_error": 0.0
+    },
+    {
+      "frame": 115,
+      "barrel": 6,
+      "station_error": 4.8e-07
+    },
+    {
+      "frame": 121,
+      "barrel": 5,
+      "station_error": 0.0
+    },
+    {
+      "frame": 127,
+      "barrel": 4,
+      "station_error": 0.0
+    },
+    {
+      "frame": 133,
+      "barrel": 3,
+      "station_error": 6e-08
+    },
+    {
+      "frame": 139,
+      "barrel": 2,
+      "station_error": 4.9e-07
+    },
+    {
+      "frame": 145,
+      "barrel": 1,
+      "station_error": 9e-08
+    },
+    {
+      "frame": 151,
+      "barrel": 6,
+      "station_error": 2.4e-07
+    },
+    {
+      "frame": 157,
+      "barrel": 5,
+      "station_error": 2e-08
+    },
+    {
+      "frame": 163,
+      "barrel": 4,
+      "station_error": 6e-08
+    },
+    {
+      "frame": 169,
+      "barrel": 3,
+      "station_error": 9e-08
+    },
+    {
+      "frame": 175,
+      "barrel": 2,
+      "station_error": 4.8e-07
+    },
+    {
+      "frame": 181,
+      "barrel": 1,
+      "station_error": 6e-08
+    }
+  ],
+  "drive_samples_y": {
+    "1": 0.0,
+    "25": 0.0,
+    "113": 2.4,
+    "201": 4.8,
+    "240": 4.8
+  },
+  "fps": 48,
+  "frames_per_shot": 6,
+  "frames": [
+    1,
+    240
+  ],
+  "turret_source": "mymeshy_turret.glb"
+}
