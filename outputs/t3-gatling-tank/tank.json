@@ -1,0 +1,40 @@
+{
+  "name": "Bastion T3",
+  "profile": "tracked_gatling",
+  "faction": "UEF-inspired sample",
+  "tier": "T3",
+  "role": "Гусеничный штурмовой танк с одной башней и вращающимся орудием",
+  "budget": {
+    "chassis": 700,
+    "turret": 600,
+    "gatling": 950,
+    "tracks": 1500,
+    "rollers": 650
+  },
+  "track": {
+    "links_per_side": 26,
+    "lateral_center": 1.39,
+    "straight_half_length": 1.64,
+    "radius": 0.44,
+    "height": 0.522,
+    "width": 0.59
+  },
+  "gun": {
+    "barrels": 6,
+    "barrel_ring_radius": 0.217,
+    "yaw_pivot": [0.0, -0.18, 1.27],
+    "pitch_pivot": [0.0, 0.56, 1.71],
+    "muzzle_y": 2.58
+  },
+  "animation": {
+    "fps": 48,
+    "end": 240,
+    "drive_start": 25,
+    "drive_stop": 201,
+    "drive_distance": 4.8,
+    "first_shot": 73,
+    "shots": 19,
+    "frames_per_shot": 6,
+    "spin_ramp": 16
+  }
+}

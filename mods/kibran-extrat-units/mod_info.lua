@@ -1,7 +1,7 @@
 name = 'Kibran Extrat Units'
 uid = 'dc133c9a-0ed8-43b2-8206-703bf9f250b2'
-version = 1
-description = 'Units moved to Project Roc Unicorns.'
+version = 6
+description = 'Adds Bastion, a Cybran experimental assault walker with proton cannons, layered anti-air and tactical missile defense.'
 author = 'Nestr'
 selectable = true
 enabled = true

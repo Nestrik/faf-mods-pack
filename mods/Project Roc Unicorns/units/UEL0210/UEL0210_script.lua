@@ -1,5 +1,97 @@
 local TShieldLandUnit = import('/lua/terranunits.lua').TShieldLandUnit
 local Beam = import('/lua/terranweapons.lua').TOrbitalDeathLaserBeamWeapon
+local UnitQueueDataToCommand = import('/lua/sim/commands/shared.lua').UnitQueueDataToCommand
+
+local BuilderSearchRadius = 32
+local BuildRangeMargin = 2
+local SiteClearance = 3
+
+local function GetActiveBuildSite(builder, army)
+    if builder.Dead or builder.Army ~= army then
+        return
+    end
+
+    local economy = builder.Blueprint.Economy
+    if not economy or (economy.BuildRate or 0) <= 0 or builder:IsPaused() or builder:IsUnitState('Building') then
+        return
+    end
+
+    local queue = builder:GetCommandQueue()
+    local order = queue and queue[1]
+    local command = order and UnitQueueDataToCommand[order.commandType]
+    local blueprint = command and command.Type == 'BuildMobile' and order.blueprintId and __blueprints[order.blueprintId]
+    if not blueprint or not blueprint.Physics then
+        return
+    end
+
+    -- Use the same footprint origin and skirt offsets as Unit:GetSkirtRect.
+    local footprint = blueprint.Footprint or {}
+    local physics = blueprint.Physics
+    local width = footprint.SizeX or math.ceil(blueprint.SizeX or 1)
+    local depth = footprint.SizeZ or math.ceil(blueprint.SizeZ or 1)
+    local skirtWidth, skirtDepth = physics.SkirtSizeX or 0, physics.SkirtSizeZ or 0
+    local left = order.x - 0.5 * width + (physics.SkirtOffsetX or 0)
+    local top = order.z - 0.5 * depth + (physics.SkirtOffsetZ or 0)
+    local right = left + (skirtWidth > 0 and skirtWidth or width)
+    local bottom = top + (skirtDepth > 0 and skirtDepth or depth)
+
+    local bx, _, bz = builder:GetPositionXYZ()
+    local dx = math.max(left - bx, bx - right, 0)
+    local dz = math.max(top - bz, bz - bottom, 0)
+    local range = (economy.MaxBuildDistance or 5) + BuildRangeMargin
+    if dx * dx + dz * dz <= range * range then
+        return left, top, right, bottom
+    end
+end
+
+local function FindClearanceDestination(unit, x, z, left, top, right, bottom)
+    local destinations = {
+        { left - SiteClearance, 0, z },
+        { right + SiteClearance, 0, z },
+        { x, 0, top - SiteClearance },
+        { x, 0, bottom + SiteClearance },
+    }
+
+    local nearest, nearestDistance
+    for _, destination in ipairs(destinations) do
+        local distance = math.abs(destination[1] - x) + math.abs(destination[3] - z)
+        if not nearestDistance or distance < nearestDistance then
+            destination[2] = GetTerrainHeight(destination[1], destination[3])
+            if unit:CanPathTo(destination) then
+                nearest, nearestDistance = destination, distance
+            end
+        end
+    end
+    return nearest
+end
+
+local function ClearBuildSites(unit)
+    local footprint = unit.Blueprint.Footprint
+    local radius = 0.5 * math.sqrt(footprint.SizeX ^ 2 + footprint.SizeZ ^ 2)
+    while not unit.Dead do
+        WaitTicks(10)
+        local queue = unit:GetCommandQueue()
+        if (not queue or not queue[1]) and unit:IsIdleState() and unit:GetCurrentLayer() == 'Land' then
+            local x, _, z = unit:GetPositionXYZ()
+            local nearby = GetUnitsInRect(Rect(
+                x - BuilderSearchRadius, z - BuilderSearchRadius,
+                x + BuilderSearchRadius, z + BuilderSearchRadius
+            ))
+            for _, builder in ipairs(nearby or {}) do
+                local left, top, right, bottom = GetActiveBuildSite(builder, unit.Army)
+                if left and x > left - radius and x < right + radius and z > top - radius and z < bottom + radius then
+                    local destination = FindClearanceDestination(
+                        unit, x, z, left - radius, top - radius, right + radius, bottom + radius
+                    )
+                    if destination then
+                        IssueMove({ unit }, destination)
+                        break
+                    end
+                end
+            end
+        end
+    end
+end
 
 -- A direct line from the emitter must clear terrain and intervening wall units.
 -- The collision beam itself handles other physical impacts in the engine.
@@ -44,6 +136,11 @@ local function HasClearLine(weapon)
 end
 
 UEL0210 = ClassUnit(TShieldLandUnit) {
+    OnStopBeingBuilt = function(self, builder, layer)
+        TShieldLandUnit.OnStopBeingBuilt(self, builder, layer)
+        self.Trash:Add(ForkThread(ClearBuildSites, self))
+    end,
+
     OnMotionHorzEventChange = function(self, new, old)
         TShieldLandUnit.OnMotionHorzEventChange(self, new, old)
         if self.Dead then return end

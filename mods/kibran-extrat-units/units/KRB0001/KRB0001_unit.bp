@@ -1,0 +1,15 @@
+UnitBlueprint {
+    Description = 'Bastion Chassis',
+    Categories = {
+        'CYBRAN', 'DUMMYUNIT', 'INSIGNIFICANTUNIT', 'INVULNERABLE', 'NOFORMATION',
+        'UNSELECTABLE', 'UNSPAWNABLE', 'UNTARGETABLE', 'VISIBLETORECON',
+    },
+    Defense = { ArmorType = 'Normal', Health = 1, MaxHealth = 1 },
+    Display = { MeshBlueprint = '/units/xrl0305/xrl0305_mesh', UniformScale = 0.22, HideLifebars = true },
+    Economy = { BuildCostEnergy = 0, BuildCostMass = 0, BuildTime = 1 },
+    General = { FactionName = 'Cybran', UnitName = 'Bastion Chassis', CapCost = 0, CommandCaps = {} },
+    Intel = { VisionRadius = 0 },
+    LifeBarRender = false,
+    Physics = { MotionType = 'RULEUMT_None', FlattenSkirt = false },
+    SizeX = 0.1, SizeY = 0.1, SizeZ = 0.1,
+}

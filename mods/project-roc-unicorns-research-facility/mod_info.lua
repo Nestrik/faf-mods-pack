@@ -1,0 +1,9 @@
+name = "Project Roc Unicorns - Research Facility"
+uid = "ca12849e-07d3-421a-9fd0-0d099f294127"
+version = 1
+description = "Adds a research facility for each faction; research mechanics are planned."
+author = "ROC Unicorns"
+selectable = true
+enabled = true
+exclusive = false
+ui_only = false

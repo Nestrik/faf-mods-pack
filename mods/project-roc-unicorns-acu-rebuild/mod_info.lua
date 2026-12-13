@@ -1,0 +1,9 @@
+name = "Project Roc Unicorns ACU Rebuild"
+uid = "18d5c34e-88f0-4c48-861b-cf638e6bebbc"
+version = 1
+description = "Research baseline for a rework of ACU and support commander enhancements."
+author = "ROC Unicorns"
+selectable = true
+enabled = true
+exclusive = false
+ui_only = false

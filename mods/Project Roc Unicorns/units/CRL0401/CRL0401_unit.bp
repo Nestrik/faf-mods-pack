@@ -1,14 +1,14 @@
 UnitBlueprint {
     Description = 'Experimental Mobile Engineering Station',
     BuildBotTotal = 9,
-    Categories = { 'ANTIMISSILE', 'BUILTBYTIER3COMMANDER', 'BUILTBYTIER3ENGINEER', 'CAPTURE', 'CONSTRUCTION', 'CYBRAN', 'ENGINEER', 'EXPERIMENTAL', 'LAND', 'MOBILE', 'NEEDMOBILEBUILD', 'OVERLAYDEFENSE', 'PATROLHELPER', 'PRODUCTFA', 'RECLAIM', 'RECLAIMABLE', 'REPAIR', 'SELECTABLE', 'SHIELD', 'SHOWQUEUE', 'SORTCONSTRUCTION', 'VISIBLETORECON' },
+    Categories = { 'AMPHIBIOUS', 'ANTIMISSILE', 'BUILTBYTIER3COMMANDER', 'BUILTBYTIER3ENGINEER', 'CAPTURE', 'CONSTRUCTION', 'CYBRAN', 'ENGINEER', 'EXPERIMENTAL', 'LAND', 'MOBILE', 'NEEDMOBILEBUILD', 'OVERLAYDEFENSE', 'PATROLHELPER', 'PRODUCTFA', 'RECLAIM', 'RECLAIMABLE', 'REPAIR', 'SELECTABLE', 'SHIELD', 'SHOWQUEUE', 'SORTCONSTRUCTION', 'VISIBLETORECON' },
     Defense = { ArmorType = 'Normal', Health = 2750, MaxHealth = 2750,
         Shield = { ImpactEffects = 'AeonShieldHit01', ImpactMesh = '/effects/entities/ShieldSection01/ShieldSection01_mesh', Mesh = '/effects/entities/AeonShield01/AeonShield01_mesh', MeshZ = '/effects/entities/Shield01/Shield01z_mesh', RegenAssistMult = 60, ShieldEnergyDrainRechargeTime = 5, ShieldMaxHealth = 3500, ShieldRechargeTime = 26, ShieldRegenRate = 58, ShieldRegenStartTime = 3, ShieldSize = 15, ShieldSpillOverDamageMod = 0.3, ShieldVerticalOffset = -3 },
     },
     Display = {
         MeshBlueprint = '/mods/Project Roc Unicorns/units/CRL0401/CRL0401_mesh', UniformScale = 1,
         AnimationWalk = '/mods/Project Roc Unicorns/units/CRL0401/CRL0401_tracks.sca', AnimationWalkRate = 1,
-        Abilities = { 'Automatic construction assistance, repair and reclaim', '<LOC ability_shielddome>Shield Dome', '<LOC ability_tacticalmissledeflect>Tactical Missile Deflection' },
+        Abilities = { '<LOC ability_amphibious>Amphibious', 'Automatic construction assistance, repair and reclaim', '<LOC ability_shielddome>Shield Dome', '<LOC ability_tacticalmissledeflect>Tactical Missile Deflection' },
         MovementEffects = { Land = { Treads = { TreadMarks = {
             { BoneName = 'CRL0401', TreadMarks = 'tank_treads03_albedo', TreadMarksInterval = 0.09, TreadMarksSizeX = 0.45, TreadMarksSizeZ = 1.9, TreadOffset = { -1.19, 0, 0 } },
             { BoneName = 'CRL0401', TreadMarks = 'tank_treads03_albedo', TreadMarksInterval = 0.09, TreadMarksSizeX = 0.45, TreadMarksSizeZ = 1.9, TreadOffset = { 1.19, 0, 0 } },
@@ -23,7 +23,7 @@ UnitBlueprint {
         ToggleCaps = { RULEUTC_ShieldToggle = true },
     },
     Intel = { VisionRadius = 26 },
-    Physics = { MotionType = 'RULEUMT_Land', MaxSpeed = 2, MaxSpeedReverse = 1, MaxAcceleration = 1, MaxBrake = 2, TurnRate = 45, TurnRadius = 0, RotateOnSpot = true, DragCoefficient = 0.2, SkirtSizeX = 3, SkirtSizeZ = 3, SkirtOffsetX = -0.5, SkirtOffsetZ = -0.5, BuildOnLayerCaps = { LAYER_Land = true, LAYER_Air = false, LAYER_Water = false, LAYER_Seabed = false, LAYER_Sub = false, LAYER_Orbit = false } },
+    Physics = { MotionType = 'RULEUMT_Amphibious', MaxSpeed = 2, MaxSpeedReverse = 1, MaxAcceleration = 1, MaxBrake = 2, TurnRate = 45, TurnRadius = 0, RotateOnSpot = true, DragCoefficient = 0.2, SkirtSizeX = 3, SkirtSizeZ = 3, SkirtOffsetX = -0.5, SkirtOffsetZ = -0.5, BuildOnLayerCaps = { LAYER_Land = true, LAYER_Air = false, LAYER_Water = false, LAYER_Seabed = false, LAYER_Sub = false, LAYER_Orbit = false } },
     SizeX = 3, SizeY = 2.9, SizeZ = 3, SelectionSizeX = 1.9, SelectionSizeZ = 1.9, SelectionThickness = 0.4,
     StrategicIconName = 'icon_experimental_generic',
     Weapon = {{
@@ -37,5 +37,5 @@ UnitBlueprint {
         RackFireTogether = false, RackRecoilDistance = 0, RackReloadTimeout = 10, RackSalvoReloadTime = 0,
         DisableWhileReloading = true, NotExclusive = true, LeadTarget = false, Turreted = false,
     }},
-    Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', HealthMult = 0.9, MassMult = 0.9, EnergyMult = 0, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true } },
+    Wreckage = { Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp', HealthMult = 0.9, MassMult = 0.9, EnergyMult = 0, ReclaimTimeMultiplier = 1, WreckageLayers = { Land = true, Seabed = true, Sub = true, Water = true } },
 }
