@@ -5,7 +5,7 @@ local RaZlomWreckSmoke = import('/lua/effecttemplates.lua').DefaultWreckageEffec
 function CreateWreckageEffects(unit, prop)
     local bp = unit.Blueprint or unit:GetBlueprint()
     local isThuunar = bp.BlueprintId == 'gga0101'
-    if bp.BlueprintId ~= 'gga0405' and not isThuunar then
+    if bp.BlueprintId ~= 'gga0405' and bp.BlueprintId ~= 'gga0408' and not isThuunar then
         return PreviousCreateWreckageEffects(unit, prop)
     end
     -- Never use a live leg/ring bone index on the single-bone wreck.

@@ -4,7 +4,6 @@ local Motion = import('/lua/sim/units/mobileunit.lua').MobileUnit
 local Gait = import('/mods/Project Roc Unicorns/lua/razlom_locomotion.lua')
 local Entity = import('/lua/sim/entity.lua').Entity
 local Weapons = import('/mods/Project Roc Unicorns/lua/razlom_weapons.lua')
-local Parts = import('/mods/Project Roc Unicorns/units/GGA0405/parts.lua').Parts
 
 -- XSL0401's exact ambient emitter resources, raised with the native build shader.
 local BuildMistEmitters = {
