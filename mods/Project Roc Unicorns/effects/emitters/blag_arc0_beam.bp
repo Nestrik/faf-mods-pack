@@ -1,0 +1,5 @@
+BeamBlueprint {
+ Blendmode=3, StartColor={x=0.18,y=0.38,z=0.55,w=0.18},EndColor={x=0.18,y=0.38,z=0.55,w=0.18},
+ LODCutoff=650,Length=160,Lifetime=-1,RepeatRate=0.54,
+ TextureName='/mods/Project Roc Unicorns/textures/particles/blag_fork0.dds',Thickness=1.18,UShift=0,VShift=1.36,
+}
