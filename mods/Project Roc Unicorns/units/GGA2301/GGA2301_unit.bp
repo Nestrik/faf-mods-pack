@@ -134,11 +134,6 @@ UnitBlueprint {
             AboveWaterTargetsOnly = true,
             Audio = {
                 BeamLoop = Sound { Bank = 'ITH_IshalPlasma', Cue = 'Ishal_Plasma', LodCutoff = 'Weapon_LodCutoff' },
-                HeatLoop2 = Sound { Bank = 'ITH_IshalCharge', Cue = 'Ishal_Charge', LodCutoff = 'Weapon_LodCutoff' },
-                HeatLoop3 = Sound { Bank = 'ITH_IshalSurgeB', Cue = 'Ishal_SurgeB', LodCutoff = 'Weapon_LodCutoff' },
-                HeatLoop4 = Sound { Bank = 'ITH_IshalSurgeC', Cue = 'Ishal_SurgeC', LodCutoff = 'Weapon_LodCutoff' },
-                HeatLoop5 = Sound { Bank = 'ITH_IshalSurgeD', Cue = 'Ishal_SurgeD', LodCutoff = 'Weapon_LodCutoff' },
-                HeatLoop6 = Sound { Bank = 'ITH_IshalSurgeE', Cue = 'Ishal_SurgeE', LodCutoff = 'Weapon_LodCutoff' },
                 BeamStart = Sound { Bank = 'ITH_IshalStrike', Cue = 'Ishal_Strike', LodCutoff = 'Weapon_LodCutoff' },
                 BeamStop = Sound { Bank = 'ITH_IshalRecede', Cue = 'Ishal_Recede', LodCutoff = 'Weapon_LodCutoff' },
             },
