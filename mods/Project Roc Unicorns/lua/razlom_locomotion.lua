@@ -46,6 +46,12 @@ function Solve(hip,ankle,pole,l1,l2)
  return knee,math.max(0,distance-(l1+l2))
 end
 
+-- SCM root offset in world units, expressed in chassis axes.
+-- Rotate it with the landing heading. Keep travel and body sway chassis-relative.
+local function footOffset(q,point)
+ return rotate(q,{point[1]-.5,point[2],point[3]-.5})
+end
+
 function Initialize(unit)
  local spec=import('/mods/Project Roc Unicorns/lua/razlom_leg_data.lua').Legs
  local q=horizontalOrientation(unit);local origin=unit:GetPosition()
@@ -55,7 +61,7 @@ function Initialize(unit)
   -- A slightly flexed stance leaves reach for planted steps in either direction.
   desired[1]=d.hip[1]+(desired[1]-d.hip[1])*.73
   desired[3]=d.hip[3]+(desired[3]-d.hip[3])*.73
-  local leg={data=d,ideal=desired,foot=ground(add(origin,rotate(q,desired)),d.ankle[2]),orientation=q}
+  local leg={data=d,ideal=desired,foot=ground(add(origin,footOffset(q,desired)),d.ankle[2]),orientation=q}
   table.insert(unit.Gait.legs,leg)
  end
  unit.Gait.body=CreateSlider(unit,0)
@@ -172,7 +178,7 @@ function Update(unit,dt)
  if not active and moving and g.cooldown<=0 then
   local worst=0
   for _,leg in ipairs(g.legs) do
-   local ideal=ground(add(origin,rotate(q,leg.ideal)),leg.data.ankle[2])
+   local ideal=ground(add(origin,footOffset(q,leg.ideal)),leg.data.ankle[2])
    local e=sub(ideal,leg.foot);e[2]=0;worst=math.max(worst,length(e))
   end
   if worst>(turningInPlace and .10 or .30) then
@@ -184,7 +190,7 @@ function Update(unit,dt)
      leg.duration=turningInPlace and (.18+rank*.07) or (.35+rank*.08)
      leg.stepLift=turningInPlace and .28 or .55
      leg.start={leg.foot[1],leg.foot[2],leg.foot[3]};leg.startQ=leg.orientation;leg.finishQ=anticipated
-     leg.finish=ground(add(add(origin,rotate(anticipated,leg.ideal)),mul(velocity,leg.duration+(turningInPlace and 0 or .25))),leg.data.ankle[2])
+     leg.finish=ground(add(add(origin,footOffset(anticipated,leg.ideal)),mul(velocity,leg.duration+(turningInPlace and 0 or .25))),leg.data.ankle[2])
     end
    end
    g.nextGroup=3-g.nextGroup

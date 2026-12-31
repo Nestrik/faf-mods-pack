@@ -1,0 +1,16 @@
+EmitterBlueprint {
+    Lifetime = -1, Repeattime = 1, Blendmode = 3, LODCutoff = 200,
+    TextureFramecount = 1, TextureStripcount = 1, Gravity = false,
+    Texture = '/mods/Project Roc Unicorns/textures/particles/ith_dot.dds',
+    RampTexture = '/mods/Project Roc Unicorns/textures/particles/ith_fade.dds',
+    LocalVelocity = true,
+    EmitRateCurve = { XRange=1, Keys={ { x=0, y=17, z=0 } } },
+    LifetimeCurve = { XRange=1, Keys={ { x=0, y=0.98, z=0 } } },
+    VelocityCurve = { XRange=1, Keys={ { x=0, y=12, z=0 } } },
+    SizeCurve = { XRange=1, Keys={ { x=0, y=0, z=0 } } },
+    StartSizeCurve = { XRange=1, Keys={ { x=0, y=0.065, z=0 } } },
+    EndSizeCurve = { XRange=1, Keys={ { x=0, y=0.005, z=0 } } },
+    XDirectionCurve = { XRange=1, Keys={ { x=0, y=0, z=0.022 } } },
+    YDirectionCurve = { XRange=1, Keys={ { x=0, y=0, z=0.022 } } },
+    ZDirectionCurve = { XRange=1, Keys={ { x=0, y=1, z=0.022 } } },
+}

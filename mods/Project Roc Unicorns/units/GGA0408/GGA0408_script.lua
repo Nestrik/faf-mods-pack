@@ -71,11 +71,42 @@ local function finish(u)
     if not u.Dead and u.Waist then u.Waist:SetTargetSpeed(-36) end
     if not u.Dead and u.Rotor then u.Rotor:SetAccel(450) u.Rotor:SetTargetSpeed(0) end
 end
+local function heading(u)
+    local q=u:GetOrientation()
+    return math.atan2(2*(q[1]*q[3]+q[4]*q[2]),1-2*(q[1]*q[1]+q[2]*q[2]))
+end
+local function turnBody(u,pos,dx,dz,tolerance)
+    local h=heading(u)
+    local delta=math.atan2(dx,dz)-h
+    delta=delta-2*math.pi*math.floor((delta+math.pi)/(2*math.pi))
+    local limit=u.Blueprint.Physics.TurnRate*math.pi/1800
+    if math.abs(delta)>tolerance then
+        h=h+math.min(limit,math.max(-limit,delta))
+        u:RotateTowards({pos[1]+math.sin(h),pos[2],pos[3]+math.cos(h)})
+        return true
+    end
+end
+
+-- Keep the original unit target. A point order never follows a unit.
+local function track(u,state)
+    local v=state.tracked
+    if not v or v.Dead or v:BeenDestroyed() then return end
+    local pos=u:GetPosition()
+    local p=v:GetPosition()
+    local x,z=p[1]-pos[1],p[3]-pos[3]
+    local d=math.sqrt(x*x+z*z)
+    if d<.01 or d>state.range then return end
+    turnBody(u,pos,x,z,.0001)
+    state.aimRange=d
+    state.aimY=p[2]+(v.Blueprint.SizeY or 0)*.5
+end
+
 local function charge(u,state)
     local step=0
     while true do
         step=step+1
         if u.Dead or u.LanceState~=state or state.firing then return end
+        if step>1 and step<=state.chargeTicks-4 and state.tracked then track(u,state) end
         if step==20 then
             for i=1,4 do
                 for _,label in ipairs({'feed','arc'}) do
@@ -86,7 +117,7 @@ local function charge(u,state)
         end
         if step>=20 then
             local center=u:GetPosition('Focus')
-            flash(u,center,'sphere',.12+.36*math.min(1,(step-20)/80))
+            flash(u,center,'sphere',.12+.36*math.min(1,(step-20)/math.max(1,state.chargeTicks-20)))
             if remainder(step,3)==0 then
                 clear(state.storm)
                 state.storm={}
@@ -211,6 +242,11 @@ end
 
 local function discharge(u,state,dx,dz,bp)
     if u.Dead or u.LanceState~=state then return end
+    -- Fire along the actual chassis even when a crossing unit outruns the legs.
+    if state.tracked then
+        local h=heading(u)
+        dx,dz=math.sin(h),math.cos(h)
+    end
     stopChargeSound(u,state)
     u:PlayUnitSound('OMuutDischarge')
     local origin=u:GetPosition('Focus')
@@ -382,16 +418,7 @@ local function manageAttack(u)
         if LOG then LOG('OMuut hold range='..tostring(math.sqrt(r2))) end
     end
     if u:IsPaused() or u:GetFireState()==1 or u.Stunned then return end
-    local q=u:GetOrientation()
-    local h=math.atan2(2*(q[1]*q[3]+q[4]*q[2]),1-2*(q[1]*q[1]+q[2]*q[2]))
-    local delta=math.atan2(dx,dz)-h
-    delta=delta-2*math.pi*math.floor((delta+math.pi)/(2*math.pi))
-    local limit=u.Blueprint.Physics.TurnRate*math.pi/1800
-    if r2>.001 and math.abs(delta)>.008 then
-        h=h+math.min(limit,math.max(-limit,delta))
-        u:RotateTowards({pos[1]+math.sin(h),pos[2],pos[3]+math.cos(h)})
-        return
-    end
+    if turnBody(u,pos,dx,dz,.008) then return end
     if GetGameTick()<(u.NextCharge or 0) then return end
     -- Sway and foot recovery may finish during spin-up.
     if LOG then LOG('OMuut ground charge tick='..tostring(GetGameTick())) end
@@ -514,11 +541,11 @@ GGA0408=ClassUnit(Base) {
                 local o=u:GetPosition()
                 local p=point or self:GetCurrentTargetPos()
                 if not p then return end
+                local target
                 local aimY=p[2]
                 if point and not point.orderTarget then
                     aimY=GetTerrainHeight(p[1],p[3])
                 else
-                    local target
                     if not point and self.GetCurrentTarget then
                         target=self:GetCurrentTarget()
                     elseif point and type(point.orderTarget)=='number' then
@@ -533,6 +560,11 @@ GGA0408=ClassUnit(Base) {
                 local d=math.sqrt(x*x+z*z)
                 if d<.01 then return end
                 local state={aimY=aimY,aimRange=d,ground=point,dx=x/d,dz=z/d,fx={},storm={},points={},rays={},anchor=Entity {Army=u.Army}}
+                if target and not target.Dead and target.Blueprint and target.GetPosition then
+                    state.tracked=target
+                end
+                state.range=self.Blueprint.MaxRadius
+                state.chargeTicks=self.Blueprint.RackSalvoChargeTime*10
                 u.LanceState=state
                 u.NextCharge=GetGameTick()+math.floor(10/self.Blueprint.RateOfFire+.5)
                 u:SetImmobile(true)

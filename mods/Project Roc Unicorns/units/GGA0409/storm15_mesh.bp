@@ -1,0 +1,1 @@
+MeshBlueprint { LODs = { { MeshName = '/mods/Project Roc Unicorns/units/GGA0409/storm.scm', AlbedoName = '/mods/Project Roc Unicorns/units/GGA0409/storm15.dds', ShaderName = 'CommandFeedback4', LODCutoff = 350 } } }

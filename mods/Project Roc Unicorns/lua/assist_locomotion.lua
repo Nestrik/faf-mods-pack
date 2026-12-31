@@ -48,6 +48,12 @@ function Solve(hip,ankle,pole,l1,l2)
  return knee,math.max(0,distance-(l1+l2))
 end
 
+-- SCM root offset in world units, expressed in chassis axes.
+-- Rotate it with the landing heading. Keep travel and body sway chassis-relative.
+local function footOffset(q,point)
+ return rotate(q,{point[1]-.5,point[2],point[3]-.5})
+end
+
 function Initialize(unit)
  local spec=import('/mods/Project Roc Unicorns/lua/assist_leg_data.lua').Legs
  local q=horizontalOrientation(unit);local origin=unit:GetPosition()
@@ -60,7 +66,7 @@ function Initialize(unit)
   -- A slightly flexed stance leaves reach for planted steps in either direction.
   desired[1]=d.hip[1]+(desired[1]-d.hip[1])*1.0
   desired[3]=d.hip[3]+(desired[3]-d.hip[3])*1.0
-  local leg={data=d,ideal=desired,foot=ground(add(origin,rotate(q,desired)),d.soleHeight),orientation=q}
+  local leg={data=d,ideal=desired,foot=ground(add(origin,footOffset(q,desired)),d.soleHeight),orientation=q}
   table.insert(unit.Gait.legs,leg)
  end
  unit.Gait.body=CreateSlider(unit,0)
@@ -142,7 +148,7 @@ function Update(unit,dt)
  if not g.swing then
   local errors={0,0}
   for _,leg in ipairs(g.legs) do
-   local neutral=ground(add(origin,rotate(q,leg.ideal)),leg.data.soleHeight)
+   local neutral=ground(add(origin,footOffset(q,leg.ideal)),leg.data.soleHeight)
    local delta=sub(neutral,leg.foot);delta[2]=0
    local group=leg.data.group
    errors[group]=math.max(errors[group],length(delta))
@@ -160,7 +166,7 @@ function Update(unit,dt)
      local futureQ=qmul({0,math.sin(angle/2),0,math.cos(angle/2)},q)
      local lead=mul(velocity,duration)
      if length(lead)>.5 then lead=mul(norm(lead),.5) end
-     leg.stepTo=ground(add(add(origin,lead),rotate(futureQ,leg.ideal)),leg.data.soleHeight)
+     leg.stepTo=ground(add(add(origin,lead),footOffset(futureQ,leg.ideal)),leg.data.soleHeight)
      leg.targetQ=futureQ
     end
    end

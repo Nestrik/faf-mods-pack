@@ -1,5 +1,7 @@
 -- Private construction and placement templates keep the ordinary faction build list intact.
 Projects = {
+    { id='gga0408', tier=2, cap=2, priority=151, income=6 },
+    { id='gga0409', tier=3, cap=1, priority=150, income=18 },
     { id='gga1104', tier=1, cap=2, priority=155, income=1, energy=32 },
     { id='gga0401', tier=2, cap=2, priority=151, income=6 },
     { id='gga2301', tier=3, cap=2, priority=152, income=5 },

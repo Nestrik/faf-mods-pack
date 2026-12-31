@@ -16,7 +16,7 @@ local BuildMistEmitters = {
 local function BuildEffect(unit, builder, effectsBag, scaleFactor)
     local emitters = {}
     local anchor = Entity { Owner = unit, Army = unit.Army }
-    local initial = unit:GetPosition()
+    local initial = unit:GetPosition(0)
     local initialScale = .25 + .75 * unit:GetFractionComplete()
     anchor:SetPosition({initial[1], initial[2] + 3.2753124 * initialScale, initial[3]}, true)
     effectsBag:Add(anchor)
@@ -37,7 +37,7 @@ local function BuildEffect(unit, builder, effectsBag, scaleFactor)
         -- Body centre measured from both exported chassis chunks (model-space Y).
         local growth = .25 + .75 * fraction
         local height = 3.2753124 * growth
-        local position = unit:GetPosition()
+        local position = unit:GetPosition(0)
         -- Move an unscaled owner entity; never accumulate emitter offsets.
         anchor:SetPosition({position[1], position[2] + height, position[3]}, false)
         for i, emitter in ipairs(emitters) do

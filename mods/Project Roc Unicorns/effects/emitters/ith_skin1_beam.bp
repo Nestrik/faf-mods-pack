@@ -1,0 +1,8 @@
+BeamBlueprint {
+    Blendmode = 3, LODCutoff = 320,
+    StartColor = { x=1, y=1, z=1, w=1 },
+    EndColor = { x=1, y=1, z=1, w=1 },
+    Length = 0.68, Lifetime = -1, RepeatRate = 1,
+    TextureName = '/mods/Project Roc Unicorns/textures/particles/ith_arc1.dds',
+    Thickness = 0.086, UShift = 0, VShift = -0.363,
+}

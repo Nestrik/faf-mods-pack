@@ -1,0 +1,4 @@
+BeamBlueprint {
+ Blendmode=0,StartColor={x=1,y=1,z=1,w=1},EndColor={x=1,y=1,z=1,w=1},
+ TextureName='/mods/Project Roc Unicorns/units/GGA0409/coil.dds', Thickness=0.35,Length=3.8,Lifetime=10,RepeatRate=.04,UShift=0,VShift=2.4,LODCutoff=500,
+}

@@ -10,8 +10,6 @@ UnitBlueprint {
     },
     BuildIconSortPriority = 50,
     Categories = {
-        'BUILTBYTIER3COMMANDER',
-        'BUILTBYTIER3ENGINEER',
         'DRAGBUILD',
         'ECONOMIC',
         'MASSFABRICATION',
@@ -66,7 +64,7 @@ UnitBlueprint {
         BuildCostMass = 4600,
         BuildTime = 2875,
         MaintenanceConsumptionPerSecondEnergy = 2700,
-        ProductionPerSecondMass = 18,
+        ProductionPerSecondMass = 16,
         RebuildBonusIds = { 'gga1304' },
     },
     General = {
