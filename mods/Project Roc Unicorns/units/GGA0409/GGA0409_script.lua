@@ -267,6 +267,11 @@ local Mortar=ClassWeapon(Cannon){
     end,
 }
 GGA0409=ClassUnit(Walker){
+    -- The procedural gait emits one OnAnimCollision at each landing.
+    -- A second detector would duplicate hits and fight the planted legs.
+    CreateFootFallManipulators=function(self,footfall)
+        return true
+    end,
     Weapons={
         MainGun=Mortar,
         ChinL=ClassWeapon(Laser){BeamType=Pulse,CreateProjectileAtMuzzle=beamShot},
@@ -298,3 +303,4 @@ GGA0409=ClassUnit(Walker){
     end,
 }
 TypeClass=GGA0409
+

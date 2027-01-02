@@ -118,7 +118,7 @@ local function contact(u,leg)
  local p=add(leg.foot,rotate(leg.orientation,{0,0,.123375}))
  local y=GetTerrainHeight(p[1],p[3])
  local h=2*math.atan2(leg.orientation[2],leg.orientation[4])
- DamageArea(u,{p[1],y,p[3]},1,3500,'ExperimentalFootfall',false)
+ u:OnAnimCollision(leg.name..'Ankle',p[1],y,p[3])
  if GetSurfaceHeight(p[1],p[3])<=y+.05 then
   CreateDecal({p[1],y,p[3]},h,'/mods/Project Roc Unicorns/units/GGA0409/sole.dds','','Albedo',.704,1.408,130,12,u.Army)
  end
@@ -271,3 +271,4 @@ function Update(u)
  g.ready=true
  g.sleep=not moving and not active and g.amplitude==0
 end
+

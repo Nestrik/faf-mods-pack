@@ -38,24 +38,23 @@ UnitBlueprint {
     },
     Display = {
         Abilities = { '<LOC ability_upgradable>Upgradeable' },
-        AnimationActivate = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_work.sca',
         Mesh = {
             IconFadeInZoom = 130,
             LODs = {
                 {
-                    MeshName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_lod0.scm',
-                    AlbedoName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_albedo.dds',
-                    SpecularName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_specteam.dds',
-                    NormalsName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_normalsTS.dds',
+                    MeshName = '/mods/Project Roc Unicorns/units/GGA1104/GGA1104_lod0.scm',
+                    AlbedoName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_albedo.dds',
+                    SpecularName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_specteam.dds',
+                    NormalsName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_normalsTS.dds',
                     LookupName = '/textures/environment/Falloff_seraphim_lookup.dds',
                     ShaderName = 'Seraphim',
                     LODCutoff = 120,
                 },
                 {
-                    MeshName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_lod1.scm',
-                    AlbedoName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_albedo.dds',
-                    SpecularName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_specteam.dds',
-                    NormalsName = '/mods/Project Roc Unicorns/units/GGA1104/zsb1106_normalsTS.dds',
+                    MeshName = '/mods/Project Roc Unicorns/units/GGA1104/GGA1104_lod1.scm',
+                    AlbedoName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_albedo.dds',
+                    SpecularName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_specteam.dds',
+                    NormalsName = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_normalsTS.dds',
                     LookupName = '/textures/environment/Falloff_seraphim_lookup.dds',
                     ShaderName = 'Seraphim',
                     LODCutoff = 215,
