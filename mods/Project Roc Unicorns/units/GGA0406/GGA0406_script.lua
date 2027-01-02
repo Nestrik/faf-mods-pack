@@ -26,6 +26,9 @@ GGA0406 = ClassUnit(Base) {
         Base.OnStopBeingBuilt(self, builder, layer)
         Gait.Initialize(self)
         self:ForkThread(self.FocusThread)
+        if self:GetAIBrain().M28AI then
+            self:ForkThread(import('/mods/Project Roc Unicorns/lua/AI/PRUM28.lua').Assist)
+        end
     end,
 
     FocusThread = function(self)

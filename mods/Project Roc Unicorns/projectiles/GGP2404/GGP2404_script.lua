@@ -90,7 +90,8 @@ GGP2404 = ClassProjectile(TankProjectile) {
         if not units then return end
         for _, unit in ipairs(units) do
             if not unit.Dead and not unit:BeenDestroyed()
-                and not EntityCategoryContains(categories.AIR + categories.SUBMERSIBLE, unit)
+                and (unit:GetCurrentLayer() == 'Land' or unit:GetCurrentLayer() == 'Water')
+                and not EntityCategoryContains(categories.UNTARGETABLE + categories.SUBMERSIBLE, unit)
                 and (c.AffectFriendly or not IsAlly(self.Army, unit:GetArmy())) then
                 local q = unit:GetPosition()
                 local dx, dy, dz = q[1] - p[1], q[2] - p[2], q[3] - p[3]

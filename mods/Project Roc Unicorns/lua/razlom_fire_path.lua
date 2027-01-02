@@ -102,7 +102,7 @@ function FindClearTarget(weapon, muzzle, rejected)
     local maximum = bp.MaxRadius
     local minimum = bp.MinRadius or 0
     local units = unit:GetAIBrain():GetUnitsAroundPoint(
-        categories.ALLUNITS - categories.AIR - categories.UNTARGETABLE, origin, maximum, 'Enemy')
+        categories.ALLUNITS - categories.UNTARGETABLE, origin, maximum, 'Enemy')
     for _, target in ipairs(units or {}) do
         if target ~= rejected and not target.Dead and not target:BeenDestroyed()
             and KnownNow(target, army) then

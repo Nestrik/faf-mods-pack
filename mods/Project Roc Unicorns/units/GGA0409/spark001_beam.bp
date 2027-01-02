@@ -1,0 +1,5 @@
+BeamBlueprint {
+ Blendmode=0,StartColor={x=1,y=1,z=1,w=1},EndColor={x=1,y=1,z=1,w=1},
+ TextureName='/mods/Project Roc Unicorns/units/GGA0409/spark00.dds',
+ Thickness=0.670,Length=1.050,Lifetime=.10,RepeatRate=.20,UShift=0,VShift=0,LODCutoff=500,
+}

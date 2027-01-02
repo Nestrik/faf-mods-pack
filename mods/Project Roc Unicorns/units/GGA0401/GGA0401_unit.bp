@@ -150,7 +150,7 @@ UnitBlueprint {
 
     Physics = {
 
-        BackUpDistance = 0, DragCoefficient = 0.2, Elevation = 0.4,
+        BackUpDistance = 10, DragCoefficient = 0.2, Elevation = 0.4,
 
         MaxAcceleration = 1.8, MaxBrake = 2.5, MaxSpeed = 3.6, MaxSpeedReverse = 2.5,
 
@@ -161,9 +161,7 @@ UnitBlueprint {
         SkirtSizeX = 4, SkirtSizeZ = 6,
         SkirtOffsetX = -0.5, SkirtOffsetZ = -1.5,
 
-        RotateBodyWhileMoving = true, RotateOnSpot = true,
-
-        TurnFacingRate = 70, TurnRadius = 0, TurnRate = 55,
+        RotateBodyWhileMoving = true, RotateOnSpot = false, TurnFacingRate = 70, TurnRadius = 3, TurnRate = 55,
 
         WaterSpeedMultiplier = 1, WobbleFactor = 0.02, WobbleSpeed = 0.001,
 
@@ -219,17 +217,17 @@ UnitBlueprint {
 
             RangeCategory = 'UWRC_DirectFire', RateOfFire = 0.3, RenderFireClock = false,
 
-            SlavedToBody = false, NotExclusive = true,
+            SlavedToBody = false,
 
             TargetPriorities = { 'EXPERIMENTAL', 'SUBCOMMANDER', 'STRUCTURE DEFENSE', 'TECH3 MOBILE', 'STRUCTURE', 'ALLUNITS' },
 
-            TargetRestrictDisallow = 'UNTARGETABLE AIR', TrackingRadius = 1.15,
+            TargetRestrictDisallow = 'UNTARGETABLE', TrackingRadius = 1.15,
 
             TurretBoneYaw = 'MainYaw', TurretBonePitch = 'MainPitch', TurretBoneMuzzle = 'MainMuzzle',
 
             TurretDualManipulators = false, Turreted = true,
 
-            TurretPitch = 10, TurretPitchRange = 20, TurretPitchSpeed = 45,
+            TurretPitch = 0, TurretPitchRange = 30, TurretPitchSpeed = 45,
 
             TurretYaw = 0, TurretYawRange = 180, TurretYawSpeed = 45,
 

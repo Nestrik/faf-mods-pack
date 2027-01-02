@@ -48,6 +48,12 @@ function Solve(hip,ankle,pole,l1,l2)
  return knee,math.max(0,distance-(l1+l2))
 end
 
+-- SCM root offset in world units, expressed in chassis axes.
+-- Rotate it with the landing heading. Keep travel and body sway chassis-relative.
+local function footOffset(q,point)
+ return rotate(q,{point[1]-.5,point[2],point[3]-.5})
+end
+
 function Initialize(unit)
  local spec=import('/mods/Project Roc Unicorns/units/GGA0407/leg_data.lua').Legs
  local q=horizontalOrientation(unit);local origin=unit:GetPosition()
@@ -58,7 +64,7 @@ function Initialize(unit)
   desired[1]=d.hip[1]+(desired[1]-d.hip[1])*.84
   desired[3]=d.hip[3]+(desired[3]-d.hip[3])*.84
   local edge=d.hipBone:find('_1_') and 1 or d.hipBone:find('_4_') and -1 or 0
-  local leg={data=d,walkIdeal={desired[1],desired[2],desired[3]},ideal=desired,foot=ground(add(origin,rotate(q,desired)),d.soleHeight),orientation=q,edge=edge}
+  local leg={data=d,walkIdeal={desired[1],desired[2],desired[3]},ideal=desired,foot=ground(add(origin,footOffset(q,desired)),d.soleHeight),orientation=q,edge=edge}
   table.insert(unit.Gait.legs,leg)
  end
  unit.Gait.body=CreateSlider(unit,0)
@@ -203,7 +209,7 @@ function Update(unit,dt)
    local error=0
    for _,leg in ipairs(g.legs) do
     if leg.data.group==group then
-     local neutral=ground(add(origin,rotate(q,leg.ideal)),leg.data.soleHeight)
+     local neutral=ground(add(origin,footOffset(q,leg.ideal)),leg.data.soleHeight)
      local delta=sub(neutral,leg.foot);delta[2]=0
      error=math.max(error,length(delta))
     end
@@ -226,7 +232,7 @@ function Update(unit,dt)
       -- roughly equal distances in front of and behind the hip.
       local lead=mul(velocity,duration*1.25)
       if length(lead)>.55 then lead=mul(norm(lead),.55) end
-      leg.stepTo=ground(add(add(origin,lead),rotate(futureQ,leg.ideal)),leg.data.soleHeight)
+      leg.stepTo=ground(add(add(origin,lead),footOffset(futureQ,leg.ideal)),leg.data.soleHeight)
       leg.targetQ=futureQ
      end
     end
@@ -238,7 +244,7 @@ function Update(unit,dt)
  end
  local feetReady=true
  for _,leg in ipairs(g.legs) do
-  local neutral=ground(add(origin,rotate(q,leg.ideal)),leg.data.soleHeight)
+  local neutral=ground(add(origin,footOffset(q,leg.ideal)),leg.data.soleHeight)
   if g.swings[leg.data.group] or length(sub(neutral,leg.foot))>.024 then feetReady=false end
  end
  if feetReady then

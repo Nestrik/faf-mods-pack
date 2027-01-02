@@ -89,7 +89,7 @@ local function stridePoint(origin,q,leg)
 end
 local function mix(a,b,t) return add(a,mul(sub(b,a),t)) end
 function Initialize(u)
- local p=u:GetPosition()
+ local p=u:GetPosition(0)
  local q=horizontalOrientation(u)
  local g={rig={},legs={},last={p[1],p[2],p[3]},lastQ=q,phase=0,amplitude=0,group=1,remaining=0}
  u.Gait=g
@@ -118,7 +118,7 @@ end
 
 function Update(u)
  local g=u.Gait
- local p=u:GetPosition()
+ local p=u:GetPosition(0)
  local origin={p[1],p[2],p[3]}
  local q=horizontalOrientation(u)
  local delta=sub(origin,g.last)

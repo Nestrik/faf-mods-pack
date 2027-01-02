@@ -1,32 +1,64 @@
-local SMassFabricationUnit = import('/lua/seraphimunits.lua').SMassFabricationUnit
+local Base = import('/lua/seraphimunits.lua').SMassFabricationUnit
+local speeds = {45, -90, 135}
+local sizes = {1, 0.872, 0.699}
+local glow = '/mods/Project Roc Unicorns/units/GGA1104/nyalia_glow_emit.bp'
 
-GGA1104 = ClassUnit(SMassFabricationUnit) {
+local function update(self, active)
+    if not self.NyaliaRings or self.NyaliaActive == active then return end
+    self.NyaliaActive = active
+    for i = 1, 1 do
+        self.NyaliaRings[i]:SetTargetSpeed(active and speeds[i] or 0)
+        if active then
+            local light = CreateAttachedEmitter(self, 'Ring' .. i, self.Army, glow)
+            light:ScaleEmitter(sizes[i])
+            self.NyaliaLights[i] = light
+        elseif self.NyaliaLights[i] then
+            self.NyaliaLights[i]:Destroy()
+            self.NyaliaLights[i] = nil
+        end
+    end
+end
+
+GGA1104 = ClassUnit(Base) {
     OnStopBeingBuilt = function(self, builder, layer)
-        SMassFabricationUnit.OnStopBeingBuilt(self, builder, layer)
-        self.WorkAnimator = CreateAnimator(self)
-        self.Trash:Add(self.WorkAnimator)
-        self.WorkAnimator:PlayAnim(self:GetBlueprint().Display.AnimationActivate, true)
-        self.WorkAnimator:SetRate(self.ConsumptionActive and 1 or 0)
-    end,
-
-    OnProductionPaused = function(self)
-        SMassFabricationUnit.OnProductionPaused(self)
-        if self.WorkAnimator then self.WorkAnimator:SetRate(0) end
-    end,
-
-    OnProductionUnpaused = function(self)
-        SMassFabricationUnit.OnProductionUnpaused(self)
-        if self.WorkAnimator then self.WorkAnimator:SetRate(1) end
+        Base.OnStopBeingBuilt(self, builder, layer)
+        self.NyaliaRings = {}
+        self.NyaliaLights = {}
+        for i = 1, 1 do
+            local rot = CreateRotator(self, 'Ring' .. i, 'y', nil, 0, math.abs(speeds[i]), 0)
+            self.Trash:Add(rot)
+            self.NyaliaRings[i] = rot
+        end
+        update(self, self.ConsumptionActive)
     end,
 
     OnConsumptionActive = function(self)
-        SMassFabricationUnit.OnConsumptionActive(self)
-        if self.WorkAnimator then self.WorkAnimator:SetRate(1) end
+        Base.OnConsumptionActive(self)
+        update(self, true)
     end,
 
     OnConsumptionInActive = function(self)
-        SMassFabricationUnit.OnConsumptionInActive(self)
-        if self.WorkAnimator then self.WorkAnimator:SetRate(0) end
+        Base.OnConsumptionInActive(self)
+        update(self, false)
+    end,
+
+    OnProductionPaused = function(self)
+        Base.OnProductionPaused(self)
+        update(self, false)
+    end,
+
+    OnProductionUnpaused = function(self)
+        Base.OnProductionUnpaused(self)
+        update(self, true)
+    end,
+
+    OnDestroy = function(self)
+        if self.NyaliaLights then
+            for i = 1, 1 do
+                if self.NyaliaLights[i] then self.NyaliaLights[i]:Destroy() end
+            end
+        end
+        Base.OnDestroy(self)
     end,
 }
 

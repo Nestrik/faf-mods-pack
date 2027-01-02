@@ -52,7 +52,7 @@ UnitBlueprint {
 
     Economy = { BuildCostMass=65000, BuildCostEnergy=900000, BuildTime=50400 },
 
-    Footprint = { SizeX=8, SizeZ=8, Flags=1 },
+    Footprint = { SizeX=7, SizeZ=7, Flags=1 },
 
     General = {
 
@@ -74,7 +74,7 @@ UnitBlueprint {
 
         BackUpDistance=0, DragCoefficient=0.2,
 
-        SkirtSizeX=8, SkirtSizeZ=8, SkirtOffsetX=0, SkirtOffsetZ=0.5123, MeshExtentsX=10.8, MeshExtentsY=6.9, MeshExtentsZ=10,
+        SkirtSizeX=12, SkirtSizeZ=10, SkirtOffsetX=-3.5, SkirtOffsetZ=-2.5, MeshExtentsX=10.8, MeshExtentsY=6.9, MeshExtentsZ=10,
 
     },
 
@@ -124,7 +124,7 @@ UnitBlueprint {
 
             RangeCategory='UWRC_DirectFire', WeaponCategory='Direct Fire Experimental',
 
-            TargetPriorities={'EXPERIMENTAL','STRUCTURE DEFENSE','TECH3 MOBILE','STRUCTURE','ALLUNITS'}, TargetRestrictDisallow='UNTARGETABLE AIR', TrackingRadius=1.0,
+            TargetPriorities={'EXPERIMENTAL','STRUCTURE DEFENSE','TECH3 MOBILE','STRUCTURE','ALLUNITS'}, TargetRestrictDisallow='UNTARGETABLE', TrackingRadius=1.0,
 
             TurretBoneYaw='MainYaw', TurretBonePitch='MainPitch', TurretBoneMuzzle='MainMuzzle',
 

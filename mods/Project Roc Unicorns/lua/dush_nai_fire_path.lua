@@ -90,7 +90,7 @@ function FindClearTarget(weapon, muzzle, rejected)
     local maximum = bp.MaxRadius
     local minimum = bp.MinRadius or 0
     local units = unit:GetAIBrain():GetUnitsAroundPoint(
-        categories.ALLUNITS - categories.AIR - categories.UNTARGETABLE, origin, maximum, 'Enemy')
+        categories.ALLUNITS - categories.UNTARGETABLE, origin, maximum, 'Enemy')
     for _, target in ipairs(units or {}) do
         if target ~= rejected and not target.Dead and not target:BeenDestroyed()
             and KnownNow(target, army) then
@@ -127,18 +127,19 @@ function GetOrderedAttack(unit)
     local queue = unit:GetCommandQueue()
     local order = queue and queue[1]
     local info = order and CommandTypes[order.commandType]
-    if not info or info.Type ~= 'Attack' then return nil end
+    if not info or (info.Type ~= 'Attack' and info.Type ~= 'FormAttack') then return nil end
     local target = order.target
-    if target then
+    if target and target ~= 0 then
         if target.Dead or target:BeenDestroyed() then return nil end
         local pos = target:GetPosition()
         return {pos[1], pos[2] + (target:GetBlueprint().SizeY or 1)*.5, pos[3]}, target
     end
-    if order.targetId then return nil end -- a destroyed entity is not a ground attack
-    if order.x and order.y and order.z then return {order.x, order.y+.1, order.z} end
+    if order.targetId and order.targetId ~= 0 then return nil end -- a destroyed entity is not a ground attack
+    if order.x and order.z then return {order.x, GetSurfaceHeight(order.x,order.z)+.1, order.z} end
 end
 
 function OrderedAttackIsBlocked(weapon)
     local aim, target = GetOrderedAttack(weapon.unit)
-    return aim and not ClearToPoint(weapon, 'MainMuzzle', aim, target) or false
+    -- Only pursue an entity. Point orders retain native weapon range.
+    return target and not ClearToPoint(weapon, 'MainMuzzle', aim, target) or false
 end

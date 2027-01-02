@@ -1,6 +1,6 @@
 UnitBlueprint {
     Description = '<LOC gga1401_desc>Experimental Power Generator',
-    Adjacency = 'T3PowerGeneratorAdjacencyBuffs',
+    Adjacency = 'PRUGGA1401AdjacencyBuffs',
     Audio = {
         ActiveLoop = Sound { Bank = 'XSB', Cue = 'XSB1301_Active', LodCutoff = 'UnitMove_LodCutoff' },
         DoneBeingBuilt = Sound { Bank = 'XSB', Cue = 'XSB1301_Activate', LodCutoff = 'UnitMove_LodCutoff' },
@@ -79,9 +79,9 @@ UnitBlueprint {
     },
     Economy = {
         AdjacentStructureEnergyMod = -5,
-        BuildCostEnergy = 90000,
-        BuildCostMass = 12500,
-        BuildTime = 11000,
+        BuildCostEnergy = 200000,
+        BuildCostMass = 16000,
+        BuildTime = 24000,
         MaintenanceConsumptionPerSecondEnergy = 0,
         ProductionPerSecondEnergy = 15000,
         RebuildBonusIds = { 'gga1401' },

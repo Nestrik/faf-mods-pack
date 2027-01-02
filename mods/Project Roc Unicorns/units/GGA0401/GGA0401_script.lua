@@ -34,6 +34,15 @@ GGA0401 = ClassUnit(HoverTank) {
         MainGun = ClassWeapon(PhasonCannon) {
             UpdateOrderedAttackPursuit = function(self)
                 local blocked = FirePath.OrderedAttackIsBlocked(self)
+                if not blocked and not self.OrderedAttackPursuit and not self:WeaponHasTarget() then
+                    local point, entity = FirePath.GetOrderedAttack(self.unit)
+                    if point and not entity then
+                        local o = self.unit:GetPosition()
+                        if VDist2(o[1],o[3],point[1],point[3]) <= self:GetMaxRadius() then
+                            self:SetTargetGround(point)
+                        end
+                    end
+                end
                 if blocked and not self.OrderedAttackPursuit then
                     self.OrderedAttackPursuit = true
                     self.AttackRangeBeforePursuit = self:GetMaxRadius()
@@ -166,7 +175,8 @@ GGA0401 = ClassUnit(HoverTank) {
                         waited = waited + 3
                         -- Preserve the native fallback for targets outside range.
                         if waited >= math.ceil((1 / self.Blueprint.RateOfFire + 3) * 10) then
-                            self:ResetTarget()
+                            local point, entity = FirePath.GetOrderedAttack(self.unit)
+                            if not point or entity then self:ResetTarget() end
                             waited = 0
                         end
                     end

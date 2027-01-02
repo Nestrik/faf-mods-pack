@@ -1,0 +1,13 @@
+EmitterBlueprint {
+    Lifetime = -1, Repeattime = 1, Blendmode = 1, LODCutoff = 240,
+    TextureFramecount = 1, TextureStripcount = 1, Gravity = false,
+    LocalVelocity = true, InterpolateEmission = false,
+    Texture = '/textures/particles/flare_lens_add_02.dds',
+    RampTexture = '/mods/Project Roc Unicorns/textures/particles/ith_fade.dds',
+    EmitRateCurve = { XRange=1, Keys={{x=0,y=20,z=0}} },
+    LifetimeCurve = { XRange=1, Keys={{x=0,y=0.105,z=0}} },
+    VelocityCurve = { XRange=1, Keys={{x=0,y=0,z=0}} },
+    SizeCurve = { XRange=1, Keys={{x=0,y=0,z=0}} },
+    StartSizeCurve = { XRange=1, Keys={{x=0,y=0.46,z=0}} },
+    EndSizeCurve = { XRange=1, Keys={{x=0,y=0.51,z=0}} },
+}

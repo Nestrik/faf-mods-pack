@@ -24,11 +24,10 @@ do
     end
 end
 
--- Recognize the real experimental energy producer for economy accounting.
--- Its construction choice is gated separately in the M28Factory hook; keep
--- refCategoryT3Power restricted to actual T3 units.
-do
-    if categories.gga1401 and refCategoryPower then
-        refCategoryPower = refCategoryPower + categories.gga1401
-    end
+-- Assist-only unit has no build menu. Keep the stationary AA out of escort duty.
+if refCategoryEngineer and categories.gga0406 then
+    refCategoryEngineer = refCategoryEngineer - categories.gga0406
+end
+if refCategoryMAA and categories.gga0407 then
+    refCategoryMAA = refCategoryMAA - categories.gga0407
 end
